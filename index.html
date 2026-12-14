@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taglio Divino · Macelleria e gastronomia a Torricella</title>
+<meta name="description" content="Macelleria e gastronomia in Via le Grazie 96 a Torricella (TA). Carni italiane DOP tagliate al momento, specialità preparate a mano ogni mattina. Prenota su WhatsApp.">
+<meta name="theme-color" content="#15110F">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="frames/tel/f0001.webp?v6" fetchpriority="high" media="(max-aspect-ratio: 9/10) and (max-width: 600px)">
+<link rel="preload" as="image" href="frames/hd/f0001.webp?v6" fetchpriority="high" media="(max-aspect-ratio: 9/10) and (min-width: 601px)">
+<link rel="preload" as="image" href="frames/md/f0001.webp?v6" fetchpriority="high" media="(min-aspect-ratio: 9/10)">
+<style>
+:root{
+  --calce:#F2ECE2; --pietra:#D8C29D; --carne:#7A1E22; --brace:#B4532A; --notte:#15110F; --fumo:#8A7F74;
+  --carne-scura:#3B1716; --linea:rgba(242,236,226,.16); --linea-scura:rgba(21,17,15,.14);
+  --display:"Gloock", "Times New Roman", serif;
+  --testo:"Familjen Grotesk", system-ui, sans-serif;
+  --pad:clamp(20px,4.4vw,72px);
+  --taglio:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{background:var(--notte);color:var(--calce);font-family:var(--testo);font-size:clamp(16px,1.05vw,18px);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brace);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ───────── header ───────── */
+.head{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:clamp(14px,1.6vw,22px) var(--pad);transition:background .5s,color .5s,padding .5s;pointer-events:none}
+.head>*{pointer-events:auto}
+.head .logo{height:clamp(30px,2.7vw,40px);position:relative;display:block}
+.head .logo img{height:100%;width:auto;transition:opacity .4s}
+.head .logo .scuro{position:absolute;inset:0;opacity:0}
+.head.chiaro .logo .chiaro{opacity:0}.head.chiaro .logo .scuro{opacity:1}
+.head.chiaro{color:var(--notte)}
+.head.pieno{background:rgba(21,17,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.head.pieno.chiaro{background:rgba(242,236,226,.82)}
+.head nav{display:flex;align-items:center;gap:clamp(14px,2vw,32px);font-size:15px;font-weight:500}
+.head nav a.l{text-decoration:none;opacity:.82}
+.head nav a.l:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:var(--carne);color:var(--calce);
+  text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.01em;transition:background .3s,transform .3s var(--taglio);white-space:nowrap}
+.pill:hover{background:#8f2429;transform:translateY(-1px)}
+.pill svg{width:18px;height:18px;fill:currentColor;flex:none}
+.pill.vuota{background:transparent;border:1px solid currentColor}
+.pill.vuota:hover{background:rgba(242,236,226,.08)}
+@media (max-width:820px){.head nav a.l{display:none}}
+
+/* ───────── film ───────── */
+#film{position:relative;height:1100vh}
+/* altezza fissa (lvh): quando la barra del browser del telefono compare o sparisce il film non cambia misura */
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--notte)}
+#tela{position:absolute;inset:0;width:100%;height:100%}
+.velo{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(21,17,15,.55) 0%,rgba(21,17,15,0) 22%,rgba(21,17,15,0) 58%,rgba(21,17,15,.62) 100%),
+             radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(21,17,15,.5) 100%)}
+.grana{position:absolute;inset:-50%;pointer-events:none;opacity:.075;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grana 1s steps(6) infinite}
+@keyframes grana{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.lavaggio{position:absolute;inset:0;background:#E6DCCD;opacity:0;pointer-events:none}
+
+/* beat */
+.beat{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(64px,11vh,120px);max-width:min(760px,88vw);opacity:0;visibility:hidden;will-change:opacity,transform}
+.beat::before{content:"";position:absolute;z-index:-1;left:-40vw;right:-30vw;top:-34vh;bottom:-30vh;pointer-events:none;
+  background:radial-gradient(closest-side at 38% 58%,rgba(15,11,10,.8),rgba(15,11,10,.55) 45%,rgba(15,11,10,0) 100%)}
+.beat.destra::before{background:radial-gradient(closest-side at 62% 58%,rgba(15,11,10,.8),rgba(15,11,10,.55) 45%,rgba(15,11,10,0) 100%)}
+.beat{text-shadow:0 2px 24px rgba(15,11,10,.45)}
+.beat .num{font-family:var(--display);font-size:15px;letter-spacing:.24em;color:var(--pietra);display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.beat .num::after{content:"";width:56px;height:1px;background:currentColor;opacity:.6}
+.beat h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,7.4vw,118px);line-height:.94;letter-spacing:-.015em;text-wrap:balance}
+.beat p{margin-top:20px;font-size:clamp(17px,1.45vw,22px);max-width:34ch;color:rgba(242,236,226,.86);text-wrap:pretty}
+.beat.destra{left:auto;right:var(--pad);text-align:right}
+.beat.destra .num{justify-content:flex-end}.beat.destra .num::after{order:-1}
+.beat.destra p{margin-left:auto}
+.hero{bottom:clamp(56px,10vh,110px)}
+.hero .occhiello{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--pietra);margin-bottom:22px;font-weight:600}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(50px,8.6vw,138px);line-height:.9;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--pietra)}
+.hero p{margin-top:24px;font-size:clamp(17px,1.4vw,21px);max-width:38ch;color:rgba(242,236,226,.88)}
+.hero .azioni{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.scorri{position:absolute;right:var(--pad);bottom:clamp(56px,10vh,110px);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,236,226,.7);
+  display:flex;flex-direction:column;align-items:center;gap:12px}
+.scorri i{display:block;width:1px;height:64px;background:linear-gradient(var(--calce),transparent);animation:scendi 2.2s var(--taglio) infinite;transform-origin:top}
+@keyframes scendi{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-width:820px){.scorri{display:none}}
+
+/* rail capitoli */
+.rail{position:absolute;right:var(--pad);top:50%;text-shadow:0 1px 12px rgba(15,11,10,.8);transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:right;transition:opacity .5s}
+.rail li{list-style:none;display:flex;align-items:center;justify-content:flex-end;gap:12px;color:rgba(242,236,226,.42);transition:color .4s}
+.rail li b{font-family:var(--display);font-weight:400;letter-spacing:.06em;font-size:14px;min-width:22px;text-align:right}
+.rail li span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .6s var(--taglio)}
+.rail li.on{color:var(--calce)}.rail li.on span{max-width:160px}
+.rail li::after{content:"";width:18px;height:1px;background:currentColor;transition:width .5s var(--taglio)}
+.rail li.on::after{width:42px;background:var(--brace)}
+.barra{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(242,236,226,.1)}
+.barra i{display:block;height:100%;width:100%;background:var(--brace);transform-origin:left;transform:scaleX(0)}
+@media (max-width:820px){.rail{top:auto;bottom:22px;right:var(--pad);transform:none}.rail li{display:none}.rail li.on{display:flex}}
+
+.carica{position:absolute;left:var(--pad);top:50%;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,226,.5);transition:opacity .6s}
+
+/* ───────── contenuto: bottega ───────── */
+:root{--carta:#F3EBDD;--carta-2:#E9DDC8;--inchiostro:#1E1613;--rosso:#9E1A20;--rosso-scuro:#7E1419;--riga:rgba(30,22,19,.16)}
+.carta-bg{background:#E6DCCD url(img/marmo-fondo.jpg) center top/1100px auto repeat;color:var(--inchiostro);position:relative;isolation:isolate}
+.carta-bg::before{display:none;content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.etichetta{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--rosso);display:flex;align-items:center;gap:14px}
+.etichetta::before{content:"";width:34px;height:2px;background:currentColor}
+.sale{opacity:0;transform:translateY(26px);transition:opacity 1s var(--taglio),transform 1s var(--taglio)}
+.sale.vista{opacity:1;transform:none}
+.rivela{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--taglio)}
+.rivela.vista{clip-path:inset(0 0 0 0)}
+.rivela img{transform:scale(1.06);transition:transform 1.8s var(--taglio)}
+.rivela.vista img{transform:none}
+
+/* apertura */
+#bottega{background-image:linear-gradient(#E6DCCD,rgba(230,220,205,0) 280px),url(img/marmo-fondo.jpg);padding:clamp(120px,15vw,220px) var(--pad) clamp(70px,8vw,120px)}
+.apertura{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(36px,5vw,90px);align-items:end}
+.apertura h2{font-family:var(--display);font-weight:400;font-size:clamp(50px,8.2vw,138px);line-height:.9;letter-spacing:-.025em;margin-top:28px;text-wrap:balance}
+.apertura h2 em{font-style:normal;color:var(--rosso)}
+.apertura p{font-size:clamp(17px,1.35vw,21px);line-height:1.55;color:#4A3E37;max-width:40ch}
+.timbri{list-style:none;margin-top:clamp(56px,7vw,110px);display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--inchiostro)}
+.timbri li{padding:26px clamp(0px,2vw,32px) 0 0;display:grid;gap:8px}
+.timbri li+li{padding-left:clamp(18px,2vw,32px);border-left:1px solid var(--riga)}
+.timbri b{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.3vw,36px);line-height:1.05}
+.timbri span{font-size:15px;color:#5C4F46;max-width:30ch}
+@media (max-width:900px){.apertura{grid-template-columns:1fr}.timbri{grid-template-columns:1fr}.timbri li,.timbri li+li{padding:20px 0;border-left:0;border-bottom:1px solid var(--riga)}}
+
+/* listino + ordine */
+#listino{padding:clamp(40px,5vw,80px) var(--pad) clamp(100px,12vw,180px)}
+.listino-testa{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;padding-bottom:clamp(36px,4vw,56px)}
+.listino-testa h2{font-family:var(--display);font-weight:400;font-size:clamp(42px,5.6vw,92px);line-height:.95;letter-spacing:-.02em;margin-top:22px}
+.listino-testa p{max-width:38ch;color:#5C4F46;font-size:16px}
+.listino-corpo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:clamp(28px,4vw,72px);align-items:start}
+.foglio{background:#FBF6EC;border:1px solid var(--riga);box-shadow:0 1px 0 rgba(30,22,19,.04),0 30px 60px -40px rgba(60,30,20,.35);padding:clamp(24px,3.4vw,56px);position:relative}
+.foglio::after{content:"";position:absolute;inset:10px;border:1px solid rgba(158,26,32,.22);pointer-events:none}
+.foglio .intesta{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;border-bottom:2px solid var(--rosso);margin-bottom:8px}
+.foglio .intesta img{height:38px;width:auto}
+.foglio .intesta span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rosso);font-weight:600;text-align:right}
+.gruppo{padding-top:30px}
+.gruppo h3{font-family:var(--display);font-weight:400;font-size:clamp(24px,2vw,30px);color:var(--rosso);margin-bottom:6px}
+.voce{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:auto 1fr auto auto;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px dashed rgba(30,22,19,.2)}
+.voce .n{font-family:var(--display);font-size:clamp(19px,1.5vw,23px);line-height:1.2}
+.voce .pt{border-bottom:2px dotted rgba(30,22,19,.28);transform:translateY(-5px);min-width:16px}
+.voce .d{font-size:14px;color:#6B5D53;white-space:nowrap}
+.voce .piu{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--rosso);color:var(--rosso);display:grid;place-items:center;font-size:18px;line-height:1;transform:translateY(5px);transition:background .25s,color .25s,transform .35s var(--taglio)}
+.voce:hover .piu{background:rgba(158,26,32,.08)}
+.voce[aria-pressed="true"] .piu{background:var(--rosso);color:var(--carta);transform:translateY(5px) rotate(45deg)}
+.voce[aria-pressed="true"] .n{color:var(--rosso)}
+.voce:focus-visible{outline:2px solid var(--rosso);outline-offset:4px}
+.gruppo-nota{font-size:14px;color:#6B5D53;margin-bottom:4px}
+.foglio .piede-foglio{margin-top:26px;font-size:14px;color:#6B5D53}
+@media (max-width:560px){.voce{grid-template-columns:1fr auto;row-gap:2px}.voce .pt{display:none}.voce .d{grid-column:1;grid-row:2}.voce .piu{grid-column:2;grid-row:1/3;align-self:center;transform:none}.voce[aria-pressed="true"] .piu{transform:rotate(45deg)}}
+
+.ordine{position:sticky;top:96px;background:var(--inchiostro);color:var(--carta);border-radius:4px;padding:clamp(22px,2.4vw,34px)}
+.ordine h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,2.4vw,38px);line-height:1}
+.ordine .sotto{margin-top:8px;font-size:14px;color:rgba(243,235,221,.66)}
+.ordine .vuoto{margin-top:22px;padding:18px;border:1px dashed rgba(243,235,221,.25);border-radius:4px;font-size:15px;color:rgba(243,235,221,.7)}
+.righe{display:grid;gap:8px;margin-top:20px}
+.riga{display:grid;grid-template-columns:1fr 118px 30px;gap:8px;align-items:center;font-size:15px}
+.riga button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:rgba(243,235,221,.6)}
+.riga button:hover{color:var(--carta);background:rgba(243,235,221,.1)}
+.ordine label.t{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--pietra);font-weight:600;margin-bottom:8px;display:block}
+.ordine .blocchi{display:grid;gap:14px;margin-top:22px;padding-top:22px;border-top:1px solid rgba(243,235,221,.14)}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campo{width:100%;background:rgba(243,235,221,.06);border:1px solid rgba(243,235,221,.18);border-radius:4px;padding:11px 12px;font-size:15px;color:var(--carta);transition:border-color .25s}
+.campo:focus{border-color:var(--pietra);outline:none}
+.campo::placeholder{color:rgba(243,235,221,.4)}
+select.campo option{color:#111}
+.bolla{margin-top:20px;background:#DCF3D1;color:#14261A;border-radius:12px 12px 12px 3px;padding:14px 16px 10px;font-size:14px;line-height:1.5;white-space:pre-wrap;position:relative;min-height:84px}
+.bolla small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#3F7A4E;margin-bottom:6px;font-weight:600}
+.invia{margin-top:14px;width:100%;justify-content:center;padding:15px 20px;font-size:16px;background:#1F8F4E}
+.invia:hover{background:#23a259}
+.invia[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.ordine .pag{margin-top:12px;font-size:13px;color:rgba(243,235,221,.6);text-align:center}
+@media (max-width:980px){.listino-corpo{grid-template-columns:1fr}.ordine{position:relative;top:0}}
+@media (max-width:420px){.riga{grid-template-columns:1fr 100px 30px}.due{grid-template-columns:1fr}}
+
+/* orari */
+#orari{background:var(--rosso);color:var(--carta);padding:clamp(96px,12vw,180px) var(--pad);position:relative;overflow:hidden}
+#orari .etichetta{color:#F1C9A8}
+.orari{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,110px);align-items:start}
+.orari h2{font-family:var(--display);font-weight:400;font-size:clamp(46px,6.4vw,104px);line-height:.92;letter-spacing:-.02em;margin-top:24px}
+.tabella{margin-top:40px;width:100%;border-collapse:collapse;font-size:17px}
+.tabella td{padding:14px 0;border-top:1px solid rgba(243,235,221,.24)}
+.tabella tr:last-child td{border-bottom:1px solid rgba(243,235,221,.24)}
+.tabella td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tabella tr.oggi td{font-weight:600}
+.tabella tr.oggi td:first-child::after{content:"oggi";margin-left:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--carta);color:var(--rosso);padding:3px 9px;border-radius:999px;vertical-align:2px;font-weight:700}
+.chiuso{opacity:.6}
+.festivi{margin-top:16px;font-size:14px;opacity:.75}
+.dove figure{overflow:hidden;border-radius:3px;aspect-ratio:16/11;background:var(--rosso-scuro)}
+.dove figure img{width:100%;height:100%;object-fit:cover}
+.indirizzo{font-family:var(--display);font-size:clamp(30px,3vw,46px);line-height:1.05;margin-top:28px}
+.dove .azioni{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+#orari .pill{background:var(--carta);color:var(--rosso)}
+#orari .pill:hover{background:#fff}
+#orari .pill.vuota{background:transparent;color:var(--carta);border-color:rgba(243,235,221,.6)}
+#orari .pill.vuota:hover{background:rgba(243,235,221,.1)}
+@media (max-width:900px){.orari{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32px;color:rgba(243,235,221,.75);font-size:15px}
+.piede{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+.piede img.lg{height:46px;width:auto}
+.piede h5{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--pietra);margin-bottom:14px;font-weight:600}
+.piede a{text-decoration:none}.piede a:hover{color:var(--carta)}
+.piede ul{list-style:none;display:grid;gap:8px}
+.social{display:flex;gap:12px;margin-top:4px}
+.social a{width:44px;height:44px;border:1px solid rgba(243,235,221,.2);border-radius:50%;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.social a:hover{background:var(--carta);border-color:var(--carta)}
+.social a:hover svg{fill:var(--inchiostro)}
+.social svg{width:18px;height:18px;fill:var(--carta);transition:fill .3s}
+.fondo{margin-top:56px;padding-top:24px;border-top:1px solid rgba(243,235,221,.14);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--fumo)}
+@media (max-width:900px){.piede{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.piede{grid-template-columns:1fr}}
+
+/* barra mobile */
+.mobile-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;gap:10px;transform:translateY(160%);transition:transform .5s var(--taglio)}
+.mobile-cta.su{transform:none}
+.mobile-cta a{flex:1;justify-content:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.mobile-cta .scuro{background:var(--inchiostro)}
+@media (max-width:820px){.mobile-cta{display:flex}}
+
+/* film verticale 9:16: le scritte stanno sempre in basso a sinistra */
+@media (max-aspect-ratio:9/10){
+  .velo{background:linear-gradient(180deg,rgba(21,17,15,.5) 0%,rgba(21,17,15,0) 18%,rgba(21,17,15,0) 46%,rgba(21,17,15,.78) 100%)}
+  .beat::before{display:none}
+  .beat{left:var(--pad);right:var(--pad);bottom:calc(28px + env(safe-area-inset-bottom));text-align:left;max-width:none;text-shadow:0 1px 14px rgba(15,11,10,.85),0 0 2px rgba(15,11,10,.5)}
+  .beat .num{margin-bottom:8px;font-size:12px}
+  .beat h2{font-size:clamp(32px,9.6vw,56px)}
+  .beat p{font-size:14.5px;margin-top:8px;max-width:32ch}
+  .hero{bottom:calc(24px + env(safe-area-inset-bottom))}
+  .hero .occhiello{font-size:10.5px;margin-bottom:10px;letter-spacing:.18em}
+  .hero h1{font-size:clamp(38px,11vw,64px)}
+  .hero p{font-size:14.5px;margin-top:10px;max-width:34ch}
+  .hero .azioni{margin-top:22px;gap:8px}
+  .hero .pill{padding:11px 16px;font-size:14px}
+  .rail{display:none}
+  /* il film è alto quanto lo schermo intero: le scritte restano sopra la barra del browser */
+  @supports (height:100lvh){
+    .beat{bottom:calc(24px + 100lvh - 100svh)}
+    .hero{bottom:calc(20px + 100lvh - 100svh)}
+  }
+  /* telefono: niente grana animata sopra il film (costa troppo mentre si scorre) */
+  .grana{display:none}
+}
+/* computer: il film verticale sta al centro sul marmo, le scritte in basso a sinistra accanto */
+@media (min-aspect-ratio:9/10){
+  .velo{display:none}
+  .beat{max-width:min(520px,calc(50vw - 28vh - var(--pad)));color:var(--inchiostro);text-shadow:none}
+  .beat::before{display:none}
+  .beat p{color:#4A3E37}
+  .beat .num,.hero .occhiello{color:var(--rosso)}
+  .beat h2{font-size:clamp(40px,4.6vw,84px)}
+  .hero h1{font-size:clamp(46px,5.4vw,104px)}
+  .hero h1 em{color:var(--rosso)}
+  .hero p{color:#4A3E37}
+  .hero .pill.vuota{color:var(--inchiostro)}
+  .scorri{color:rgba(30,22,19,.6)}.scorri i{background:linear-gradient(var(--inchiostro),transparent)}
+  .rail{text-shadow:none}.rail li{color:rgba(30,22,19,.4)}.rail li.on{color:var(--inchiostro)}
+  .carica{color:rgba(30,22,19,.5)}
+  .grana{opacity:.04}
+}
+@media (prefers-reduced-motion:reduce){
+  .grana,.scorri i{animation:none}
+  .rivela{clip-path:none;transition:none}.rivela img{transform:none!important;transition:none}
+  .sale{opacity:1;transform:none;transition:none}
+}
+@media (max-width:700px){.carta-bg{background-size:760px auto}}
+</style>
+</head>
+<body>
+
+<header class="head" id="testa">
+  <a class="logo" href="#" aria-label="Taglio Divino, torna all'inizio">
+    <img class="chiaro" src="img/logo-chiaro.png" alt="Taglio Divino" width="676" height="220">
+    <img class="scuro" src="img/logo.png" alt="" width="676" height="220">
+  </a>
+  <nav aria-label="Principale">
+    <a class="l" href="#bottega">La bottega</a>
+    <a class="l" href="#listino">Il listino</a>
+    <a class="l" href="#orari">Orari</a>
+    <a class="pill" href="#listino">Ordina</a>
+  </nav>
+</header>
+
+<main>
+<section id="film" aria-label="Taglio Divino, Via le Grazie 96">
+  <div class="stage">
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <div class="lavaggio" id="lavaggio"></div>
+    <div class="velo"></div>
+    <div class="grana" aria-hidden="true"></div>
+
+    <div class="beat hero" data-a="0" data-b="70">
+      <div class="occhiello">Macelleria · Gastronomia · Torricella</div>
+      <h1>Dal paese<br><em>al taglio.</em></h1>
+      <p>Carni italiane DOP tagliate al momento e specialità preparate a mano ogni mattina, in Via le Grazie 96.</p>
+      <div class="azioni">
+        <a class="pill" href="https://wa.me/393792723188?text=Ciao%20Taglio%20Divino!%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>Scrivici su WhatsApp</a>
+        <a class="pill vuota" href="#orari">Orari e indirizzo</a>
+      </div>
+    </div>
+
+    <div class="beat" data-a="95" data-b="175">
+      <div class="num">II · Il banco</div>
+      <h2>Tagliato davanti a te.</h2>
+      <p>Spessore, peso e preparazione li decidi tu. Noi prendiamo il coltello.</p>
+    </div>
+    <div class="beat" data-a="205" data-b="290">
+      <div class="num">III · I ganci</div>
+      <h2>Si parte dal pezzo intero.</h2>
+      <p>Il resto è mestiere: disossare, rifilare, porzionare, come si è sempre fatto in bottega.</p>
+    </div>
+    <div class="beat" data-a="320" data-b="398">
+      <div class="num">IV · La cella</div>
+      <h2>Il tempo fa la sua parte.</h2>
+      <p>Tagli di manzo selezionati riposano in cella di frollatura finché non sono pronti per il banco.</p>
+    </div>
+    <div class="beat" data-a="425" data-b="520">
+      <div class="num">V · Il taglio</div>
+      <h2>Questo è il punto.</h2>
+      <p>Marezzatura, grasso, osso. Scegli tu come portarlo a casa.</p>
+    </div>
+
+    <ol class="rail" id="rail" aria-hidden="true">
+      <li data-c="0"><span>La via</span><b>I</b></li>
+      <li data-c="1"><span>Il banco</span><b>II</b></li>
+      <li data-c="2"><span>I ganci</span><b>III</b></li>
+      <li data-c="3"><span>La cella</span><b>IV</b></li>
+      <li data-c="4"><span>Il taglio</span><b>V</b></li>
+    </ol>
+    <div class="scorri" id="scorri" aria-hidden="true">Scorri<i></i></div>
+    <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+  </div>
+</section>
+
+<section class="carta-bg" id="bottega" data-tema="chiaro">
+  <div class="apertura">
+    <div>
+      <div class="etichetta sale">Via le Grazie 96 · Torricella</div>
+      <h2 class="sale">Carne buona,<br>tagliata <em>come la vuoi tu.</em></h2>
+    </div>
+    <p class="sale">Taglio Divino è la macelleria e gastronomia di Torricella. Scegliamo carni italiane DOP e le lavoriamo a mano, davanti a te: tagli su misura, preparati pronti da cuocere e le specialità della casa, fatte ogni mattina.</p>
+  </div>
+  <ul class="timbri">
+    <li class="sale"><b>Carni italiane DOP</b><span>Scelte una per una, con l'origine che puoi chiedere al banco.</span></li>
+    <li class="sale"><b>Tagliato al momento</b><span>Spessore, peso e preparazione li decidi tu.</span></li>
+    <li class="sale"><b>Fatto ogni mattina</b><span>Le specialità escono dal laboratorio al mattino. Quando finiscono, ci rivediamo domani.</span></li>
+  </ul>
+</section>
+
+<section class="carta-bg" id="listino" data-tema="chiaro">
+  <div class="listino-testa">
+    <div>
+      <div class="etichetta">Il banco</div>
+      <h2 class="sale">Il listino<br>di bottega.</h2>
+    </div>
+    <p class="sale">Tocca quello che ti serve e finisce nel tuo ordine. Lo prepariamo noi, tu passi solo a ritirarlo.</p>
+  </div>
+  <div class="listino-corpo">
+    <div class="foglio sale" id="foglio">
+      <div class="intesta"><img src="img/logo.png" alt="Taglio Divino" width="676" height="220"><span>Tutte artigianali<br>fatte da noi, ogni giorno</span></div>
+      <div class="gruppo"><h3>Carni al taglio</h3>
+        <button type="button" class="voce" data-p="Bistecca di manzo"><span class="n">Bistecca di manzo</span><span class="pt"></span><span class="d">spessore a scelta</span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Costata con osso"><span class="n">Costata con osso</span><span class="pt"></span><span class="d">dalla cella</span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Petto di pollo"><span class="n">Petto di pollo</span><span class="pt"></span><span class="d">intero o a fette</span><span class="piu" aria-hidden="true">+</span></button>
+      </div>
+      <div class="gruppo"><h3>Hamburger</h3>
+        <button type="button" class="voce" data-p="Hamburger misti"><span class="n">Hamburger misti</span><span class="pt"></span><span class="d">vitello e maiale</span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Hamburger di scottona"><span class="n">Hamburger di scottona</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Hamburger di pollo e tacchino"><span class="n">Hamburger di pollo e tacchino</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Hamburger pollo e spinaci"><span class="n">Hamburger pollo e spinaci</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Hamburger personalizzati"><span class="n">Hamburger personalizzati</span><span class="pt"></span><span class="d">su richiesta</span><span class="piu" aria-hidden="true">+</span></button>
+      </div>
+      <div class="gruppo"><h3>Bombette</h3>
+        <button type="button" class="voce" data-p="Bombette speck e scamorza"><span class="n">Bombette speck e scamorza</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Bombette prosciutto cotto e fontina"><span class="n">Bombette prosciutto cotto e fontina</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Bombette con cipolla di Tropea"><span class="n">Bombette con cipolla di Tropea</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Bombette spianata piccante e Galbani"><span class="n">Bombette spianata piccante e Galbani</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Bombette mortadella, pistacchio e Galbani"><span class="n">Bombette mortadella, pistacchio e Galbani</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Bombette capocollo e salsiccia"><span class="n">Bombette capocollo e salsiccia</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Bombette asiago e agrumi"><span class="n">Bombette asiago e agrumi</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Bombette gorgonzola e noci"><span class="n">Bombette gorgonzola e noci</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+      </div>
+      <div class="gruppo"><h3>Salsicce</h3>
+        <button type="button" class="voce" data-p="Salsiccia solo sale"><span class="n">Salsiccia solo sale</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Salsiccia sale e pepe"><span class="n">Salsiccia sale e pepe</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Salsiccia punta di coltello dolce"><span class="n">Salsiccia punta di coltello dolce</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Salsiccia punta di coltello piccante"><span class="n">Salsiccia punta di coltello piccante</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Salsiccia pomodoro, grana e scamorza"><span class="n">Salsiccia pomodoro, grana e scamorza</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Salsiccia personalizzata"><span class="n">Salsiccia personalizzata</span><span class="pt"></span><span class="d">su richiesta</span><span class="piu" aria-hidden="true">+</span></button>
+      </div>
+      <div class="gruppo"><h3>Spiedini e arrosticini</h3>
+        <button type="button" class="voce" data-p="Spiedini"><span class="n">Spiedini</span><span class="pt"></span><span class="d">pronti da cuocere</span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Arrosticini di maiale"><span class="n">Arrosticini di maiale</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Arrosticini di scottona"><span class="n">Arrosticini di scottona</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Marretti di agnello"><span class="n">Marretti di agnello</span><span class="pt"></span><span class="d">su disponibilità</span><span class="piu" aria-hidden="true">+</span></button>
+      </div>
+      <div class="gruppo"><h3>Ripieni e gastronomia</h3>
+        <button type="button" class="voce" data-p="Cordon bleu artigianali"><span class="n">Cordon bleu artigianali</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Involtini di lonza con rucola, speck e scamorza"><span class="n">Involtini di lonza con rucola, speck e scamorza</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Polpettoni ripieni prosciutto cotto, fontina e pancetta coppata"><span class="n">Polpettoni ripieni prosciutto cotto, fontina e pancetta coppata</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Tramezzini cotto e fontina"><span class="n">Tramezzini cotto e fontina</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Sfoglia di carne prosciutto cotto e fontina"><span class="n">Sfoglia di carne prosciutto cotto e fontina</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Cornetti di pasta sfoglia con speck e scamorza"><span class="n">Cornetti di pasta sfoglia con speck e scamorza</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Piadine speck e scamorza"><span class="n">Piadine speck e scamorza</span><span class="pt"></span><span class="d">da scaldare</span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Tacos prosciutto cotto, fontina e lattuga"><span class="n">Tacos prosciutto cotto, fontina e lattuga</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Tacos speck, scamorza e lattuga"><span class="n">Tacos speck, scamorza e lattuga</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+      </div>
+      <div class="gruppo"><h3>Prova le specialità in versione panata</h3>
+        <p class="gruppo-nota">Scegli la panatura che preferisci: la scrivi nell&#x27;ordine.</p>
+        <button type="button" class="voce" data-p="Panatura limone e prezzemolo"><span class="n">Panatura limone e prezzemolo</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Panatura agli agrumi"><span class="n">Panatura agli agrumi</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Panatura mortadella e provola"><span class="n">Panatura mortadella e provola</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Panatura pane giallo croccante"><span class="n">Panatura pane giallo croccante</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Panatura Violet"><span class="n">Panatura Violet</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+        <button type="button" class="voce" data-p="Panatura pane grattugiato"><span class="n">Panatura pane grattugiato</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
+      </div>
+      <p class="piede-foglio">La disponibilità cambia ogni giorno. I prezzi li trovi in negozio. Per prodotti personalizzati scrivi nelle note cosa ti serve.</p>
+    </div>
+
+    <aside class="ordine" id="prenota" aria-label="Il tuo ordine">
+      <h3>Il tuo ordine</h3>
+      <p class="sotto">Lo prepariamo per l'ora che scegli.</p>
+      <div class="vuoto" id="vuoto">Tocca un prodotto nel listino per aggiungerlo.</div>
+      <div class="righe" id="righe"></div>
+      <div class="blocchi">
+        <div class="due">
+          <div><label class="t" for="giorno">Giorno</label><select class="campo" id="giorno"></select></div>
+          <div><label class="t" for="ora">Ora</label><select class="campo" id="ora"></select></div>
+        </div>
+        <div class="due">
+          <div><label class="t" for="nome">Nome</label><input class="campo" id="nome" autocomplete="given-name" placeholder="Il tuo nome"></div>
+          <div><label class="t" for="note">Note</label><input class="campo" id="note" placeholder="Spessore, tagli…"></div>
+        </div>
+      </div>
+      <div class="bolla" aria-live="polite"><small>Messaggio WhatsApp</small><span id="msg"></span></div>
+      <a class="pill invia" id="invia" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>Invia l'ordine su WhatsApp</a>
+      <p class="pag">Paghi in negozio al ritiro, sul peso reale.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="orari">
+  <div class="orari">
+    <div>
+      <div class="etichetta">Orari</div>
+      <h2 class="sale">Ti aspettiamo<br>al banco.</h2>
+      <table class="tabella" id="tabella" aria-label="Orari di apertura">
+        <tbody>
+          <tr data-g="1"><td>Lunedì</td><td>08:00–13:00 · 16:00–20:00</td></tr>
+          <tr data-g="2"><td>Martedì</td><td>08:00–13:00 · 16:00–20:00</td></tr>
+          <tr data-g="3"><td>Mercoledì</td><td>08:00–13:00 · 16:00–20:00</td></tr>
+          <tr data-g="4"><td>Giovedì</td><td>08:00–13:00</td></tr>
+          <tr data-g="5"><td>Venerdì</td><td>08:00–13:00 · 16:00–20:00</td></tr>
+          <tr data-g="6"><td>Sabato</td><td>08:00–13:00 · 16:00–20:00</td></tr>
+          <tr data-g="0"><td>Domenica</td><td class="chiuso">Chiuso</td></tr>
+        </tbody>
+      </table>
+      <p class="festivi">Nei giorni festivi gli orari possono variare.</p>
+    </div>
+    <div class="dove">
+      <figure class="rivela"><img src="img/facciata.webp" alt="La facciata di Taglio Divino con la tenda rossa" loading="lazy" width="1600" height="900"></figure>
+      <div class="indirizzo">Via le Grazie, 96<br>74020 Torricella (TA)</div>
+      <div class="azioni">
+        <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Taglio+Divino+Via+le+Grazie+96+Torricella+TA" target="_blank" rel="noopener">Indicazioni</a>
+        <a class="pill vuota" href="tel:+393792723188">Chiama 379 272 3188</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="piede">
+    <div><img class="lg" src="img/logo-chiaro.png" alt="Taglio Divino" width="676" height="220"><p style="margin-top:18px;max-width:30ch">Macelleria e gastronomia. Carni italiane DOP, tagliate al momento.</p></div>
+    <div><h5>Dove</h5><ul><li>Via le Grazie, 96</li><li>74020 Torricella (TA)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Taglio+Divino+Via+le+Grazie+96+Torricella+TA" target="_blank" rel="noopener">Apri in Google Maps</a></li></ul></div>
+    <div><h5>Contatti</h5><ul><li><a href="tel:+393792723188">379 272 3188</a></li><li><a href="https://wa.me/393792723188" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#listino">Ordina</a></li></ul></div>
+    <div><h5>Seguici</h5>
+      <div class="social">
+        <a href="https://www.instagram.com/macelleriatagliodivino/" target="_blank" rel="noopener" aria-label="Instagram @macelleriatagliodivino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+        <a href="https://wa.me/393792723188" target="_blank" rel="noopener" aria-label="WhatsApp 379 272 3188"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="fondo"><span>© 2026 Taglio Divino · Via le Grazie 96, Torricella (TA)</span><span>Foto: De Vincentis Fotografia</span></div>
+</footer>
+
+<div class="mobile-cta" id="mcta">
+  <a class="pill" id="mcta-ordine" href="#listino">Ordina</a>
+  <a class="pill scuro" href="tel:+393792723188">Chiama</a>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+</svg>
+
+<script>
+(() => {
+'use strict';
+const FRAME_COUNT = 481;
+const MOTION = [0.0,4.34,6.48,7.73,7.23,7.25,7.86,6.94,6.81,6.59,7.23,6.42,6.26,6.16,6.96,6.25,6.34,6.51,7.67,7.1,7.27,7.45,8.61,7.65,7.56,7.39,8.12,6.96,6.98,6.95,7.93,7.3,7.52,7.73,9.04,8.32,8.45,8.46,9.57,8.6,8.65,8.56,9.78,8.78,8.86,8.94,10.27,9.15,9.33,9.37,10.69,9.53,9.84,9.8,11.21,10.06,10.49,10.51,11.91,10.8,11.09,11.03,12.61,11.59,11.75,11.74,13.1,11.86,12.14,12.33,14.22,13.33,13.91,14.18,16.33,15.45,16.18,16.53,18.75,17.56,18.09,18.29,20.11,18.17,17.85,17.04,18.07,16.1,16.24,16.15,17.6,15.49,14.68,13.56,13.98,11.68,11.29,10.83,12.09,10.57,10.51,10.14,11.19,9.56,9.44,9.11,10.3,9.09,9.19,9.15,10.32,9.16,9.17,8.95,9.91,8.79,8.84,8.65,9.61,10.07,9.79,9.33,9.16,8.0,6.35,6.35,6.53,6.7,6.85,6.84,6.94,6.99,7.05,7.14,7.44,7.66,8.0,8.28,8.62,8.75,8.91,8.94,10.23,10.11,10.05,9.91,9.84,8.54,8.5,8.51,8.7,8.8,8.94,9.19,9.47,9.61,9.83,10.04,10.36,10.67,11.07,11.41,11.77,11.97,12.14,12.27,13.6,13.74,13.8,13.82,13.67,12.26,12.04,11.87,11.64,11.55,11.46,11.37,11.21,11.19,11.27,11.32,11.29,11.31,11.22,11.1,10.93,10.85,10.75,10.64,11.0,10.8,10.47,10.22,9.91,9.18,9.11,9.08,8.96,8.98,8.83,8.76,8.65,8.66,8.6,8.59,8.55,8.6,8.51,8.4,8.15,7.95,7.59,7.2,7.33,7.12,6.84,6.66,6.58,6.02,5.92,5.78,5.66,5.6,5.46,5.24,5.05,4.93,4.62,4.41,4.18,4.07,3.77,3.58,3.32,3.2,2.98,2.8,3.2,4.0,3.67,3.36,3.15,2.35,1.22,1.17,1.15,1.21,1.24,1.3,1.33,1.38,1.31,1.29,1.29,1.29,1.27,1.27,1.27,1.31,1.31,1.31,1.57,1.62,1.59,1.6,1.64,1.5,1.52,1.56,1.6,1.65,1.59,1.59,1.59,1.64,1.6,1.61,1.62,1.66,1.6,1.58,1.57,1.59,1.57,1.58,1.87,1.92,1.87,1.85,1.82,1.59,1.57,1.59,1.63,1.68,1.64,1.66,1.65,1.68,1.67,1.68,1.67,1.71,1.69,1.69,1.7,1.73,1.75,1.76,2.1,2.15,2.14,2.12,2.11,1.84,1.83,1.85,1.86,1.92,1.89,1.89,1.91,1.94,1.91,1.93,1.93,1.95,1.92,1.92,1.89,1.89,1.85,1.87,2.18,2.17,2.11,2.07,1.99,1.63,1.57,1.56,1.5,1.47,1.41,1.37,1.31,1.3,1.28,1.28,1.24,1.21,1.16,1.12,1.06,1.34,1.47,1.54,1.7,3.13,3.45,3.86,4.34,4.8,3.99,4.04,4.16,4.34,4.44,4.57,4.72,4.9,5.05,5.19,5.44,5.67,5.87,6.03,6.3,6.48,6.64,6.78,7.01,7.22,7.37,7.54,7.75,7.94,8.06,8.25,8.39,8.65,8.73,8.88,8.99,9.21,9.3,9.51,9.68,9.99,10.12,11.8,11.89,12.14,12.13,12.18,10.75,11.13,11.29,11.48,11.57,11.69,11.56,11.48,11.41,11.6,11.64,11.69,11.75,12.03,12.17,12.36,12.47,12.69,12.45,12.53,12.62,13.21,13.56,14.43,15.02,16.31,17.65,19.67,20.93,21.8,22.53,21.54,18.93,16.67,14.65,12.07,10.74,10.54,10.57,10.66,10.69,10.87,10.92,10.92,10.87,10.86,10.64,10.44,10.13,10.04,9.85,9.69,9.4,9.39,9.1,8.94,8.62,8.58,8.34,8.16,7.91,7.87,7.64,7.52,7.32,7.27,7.12,6.88,6.46,6.33,5.95,5.61,5.36,4.29,3.07];
+const HOLD = 0.035, FILM_END = 0.885;          // quota di scroll: posa iniziale · film · chiusura
+const CHAPTERS = [0, 105, 215, 330, 420];
+const RIDOTTO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params = new URLSearchParams(location.search);
+const JUMP = params.has('jump') ? parseFloat(params.get('jump')) : null;
+// a ogni caricamento si riparte dall'inizio: il film avanza solo quando scorri tu
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (JUMP == null && !location.hash) scrollTo(0, 0);
+window.__ready = false;
+if (JUMP != null && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+const film = document.getElementById('film');
+const tela = document.getElementById('tela');
+const ctx = tela.getContext('2d', { alpha: false });
+const lavaggio = document.getElementById('lavaggio');
+const barra = document.getElementById('barra');
+const velo = document.querySelector('.velo');
+const beats = [...document.querySelectorAll('.beat')];
+const railItems = [...document.querySelectorAll('#rail li')];
+const scorri = document.getElementById('scorri');
+
+/* ── formato dei frame: film verticale 9:16 ──
+   schermo verticale (telefono): il film riempie lo schermo;
+   schermo largo (computer): il film sta intero al centro, sul marmo della bottega */
+const RAPP = 9 / 16;
+let VERT = false;
+// misure del palco del film (alto quanto lo schermo intero, non cambia con la barra del browser)
+const stage = document.querySelector('.stage');
+const misStage = () => ({ w: stage.clientWidth || innerWidth, h: stage.clientHeight || innerHeight });
+const GRADO = { md: 0, tel: 1, hd: 2 };
+function scegliTier() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const { w, h } = misStage();
+  VERT = w / h < 0.9;
+  document.documentElement.classList.toggle('tel', VERT);
+  // larghezza reale del film a schermo, in pixel veri
+  const largo = (VERT ? Math.max(w, h * RAPP) : h * RAPP) * dpr;
+  // fotogrammi larghi quanto il film a schermo: nitidi, senza pesare più del necessario
+  //   telefono → "tel" 864 px (su misura per lo schermo) · tablet verticale → 1080
+  //   computer → 720, schermi retina → 1080
+  EXTRA = null;
+  if (VERT) return largo > 1100 ? 'hd' : largo > 640 ? 'tel' : 'md';
+  return largo > 1000 ? 'hd' : 'md';
+}
+let EXTRA = null;
+let tier = scegliTier();
+const FILE = location.protocol === 'file:';
+const VER = 'v6';   // cambia quando cambiano i fotogrammi: niente copie vecchie in memoria
+const nome = i => `f${String(i + 1).padStart(4, '0')}.webp?${VER}`;
+
+/* ── tempo rimappato: velocità visiva costante ── */
+let cum = null;
+function costruisciMappa(motion) {
+  const avg = motion.reduce((a, b) => a + b, 0) / motion.length;
+  cum = new Float64Array(motion.length);
+  for (let i = 1; i < motion.length; i++) cum[i] = cum[i - 1] + 0.5 * avg + 0.5 * motion[i];
+}
+function frameDa(p) {
+  const target = p * cum[cum.length - 1];
+  let lo = 0, hi = cum.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] < target) lo = m; else hi = m; }
+  const span = cum[hi] - cum[lo] || 1;
+  return lo + (target - cum[lo]) / span;
+}
+
+/* ── caricamento ──
+   1) una copia leggera di tutto il film (lq, ~10 MB) arriva subito: il film scorre fluido da subito;
+   2) la copia nitida si scarica sempre a partire da dove si trova chi guarda, nella direzione di marcia. */
+const hq = new Array(FRAME_COUNT), lq = new Array(FRAME_COUNT), hx = new Array(FRAME_COUNT);
+const inVolo = new Set();
+const bitmaps = new Map();            // i -> { bm, q }  (q 1 = nitido, 0 = leggero)
+const decoding = new Set();
+let cur = 0, curDive = 0, dir = 1;
+let generazione = 0;                  // cambia quando cambia il formato (resize)
+
+async function scarica(path) {
+  if (!FILE) { const r = await fetch(path); if (!r.ok) throw new Error(r.status); return await r.blob(); }
+  const im = new Image(); im.src = path; await im.decode(); return im;
+}
+function ordineGrossoFine() {
+  const seen = new Uint8Array(FRAME_COUNT), out = [];
+  for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < FRAME_COUNT; i += step) if (!seen[i]) { seen[i] = 1; out.push(i); }
+  return out;
+}
+/* pacchi: tanti fotogrammi in un file solo (meno richieste = film pronto prima).
+   Ogni fotogramma è un webp intero (RIFF): si stacca appena arriva, senza aspettare la fine del pacco. */
+// lq: 8 pacchi intrecciati. Nitidi: tratti di PS fotogrammi (2 secondi), ognuno diviso in
+// pacco "a" (fotogrammi pari) e pacco "b" (dispari): prima gli "a", così il film nitido avanza al doppio della velocità.
+const PL = 8, PS = 48, NS = Math.ceil(FRAME_COUNT / PS);
+const pausa = ms => new Promise(r => setTimeout(r, ms));
+function lungRiff(buf, off) {
+  if (buf.length - off < 8) return -1;
+  const n = (buf[off + 4] | buf[off + 5] << 8 | buf[off + 6] << 16 | buf[off + 7] << 24) >>> 0;
+  const tot = 8 + n + (n & 1);
+  return buf.length - off >= tot ? tot : -1;
+}
+async function scaricaPacco(url, ognuno) {
+  const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+  let buf = new Uint8Array(0), k = 0;
+  const stacca = () => {
+    let off = 0, len;
+    while ((len = lungRiff(buf, off)) > 0) { ognuno(k++, new Blob([buf.subarray(off, off + len)], { type: 'image/webp' })); off += len; }
+    if (off) buf = buf.slice(off);
+  };
+  if (r.body && r.body.getReader) {
+    const rd = r.body.getReader();
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      const nb = new Uint8Array(buf.length + value.length); nb.set(buf); nb.set(value, buf.length); buf = nb;
+      stacca();
+    }
+  } else { buf = new Uint8Array(await r.arrayBuffer()); stacca(); }
+  return k;
+}
+// prossimo pacco da scaricare. Punteggio: distanza del tratto da chi guarda (all'indietro conta il doppio);
+// i pacchi "b" (dispari) valgono 3 tratti in più: prima i pari per molti secondi di film, poi si riempie.
+function prossimoPacco(fatti, volo) {
+  const c = Math.min(NS - 1, Math.max(0, Math.floor(Math.round(cur) / PS)));
+  let meglio = null, punti = Infinity;
+  for (let s = 0; s < NS; s++) {
+    const d = (s - c) * dir, dist = d >= 0 ? d : -d * 2 + 1;
+    for (const m of ['a', 'b']) {
+      const k = m + s; if (fatti.has(k) || volo.has(k)) continue;
+      const p = dist + (m === 'b' ? 3 : 0);
+      if (p < punti) { punti = p; meglio = { k, s, m }; }
+    }
+  }
+  return meglio;
+}
+function caricaPacchi(t, dest, quanti, conta) {
+  const g = generazione, fatti = new Set(), volo = new Set();
+  const lav = async () => {
+    for (;;) {
+      if (g !== generazione) return;
+      const p = prossimoPacco(fatti, volo); if (!p) return;
+      volo.add(p.k);
+      try {
+        await scaricaPacco(`frames/pack/${t}-${p.m}-${p.s}.bin?${VER}`, (j, b) => {
+          const i = p.s * PS + j * 2 + (p.m === 'b' ? 1 : 0);
+          if (g === generazione && i < FRAME_COUNT && !dest[i]) { dest[i] = b; conta(); }
+        });
+        fatti.add(p.k);
+        if (dest === hq && fatti.size >= 2) risolviPrimiNitidi();
+      } catch (e) { await pausa(500); }
+      volo.delete(p.k);
+    }
+  };
+  return Promise.all(Array.from({ length: quanti }, lav));
+}
+// i primi due secondi di film nitido: finché non arrivano, la copia leggera aspetta (non ruba la connessione)
+let risolviPrimiNitidi = () => {};
+const primiNitidi = new Promise(r => { risolviPrimiNitidi = r; });
+function caricaLeggero() {
+  if (!FILE) {
+    // 8 pacchi intrecciati: il primo (un fotogramma ogni 8) copre già tutto il film, gli altri lo riempiono
+    const ordine = [0, 4, 2, 6, 1, 5, 3, 7]; let k = 0;
+    const lav = async () => {
+      while (k < ordine.length) {
+        const p = ordine[k++];
+        for (let prova = 0; prova < 4; prova++) {
+          try { await scaricaPacco(`frames/pack/lq-${p}.bin?${VER}`, (j, b) => { const i = p + j * PL; if (i < FRAME_COUNT && !lq[i]) lq[i] = b; }); break; }
+          catch (e) { await pausa(500); }
+        }
+      }
+    };
+    return Promise.all(Array.from({ length: VERT ? 1 : 3 }, lav));   // telefono: la riserva non ruba banda al nitido
+  }
+  const coda = ordineGrossoFine(); let k = 0;
+  const lav = async () => {
+    while (k < coda.length) {
+      const i = coda[k++]; if (lq[i]) continue;
+      try { lq[i] = await scarica('frames/lq/' + nome(i)); } catch (e) { coda.push(i); await new Promise(r => setTimeout(r, 400)); }
+    }
+  };
+  // tante richieste insieme: ogni fotogramma leggero pesa poco, conta l'attesa del server
+  return Promise.all(Array.from({ length: 20 }, lav));
+}
+function prossimoNitido() {
+  const c = Math.round(cur);
+  for (let d = 0; d < FRAME_COUNT; d++) {
+    const a = c + dir * d;
+    if (a >= 0 && a < FRAME_COUNT && !hq[a] && !inVolo.has(a)) return a;
+    if (d % 3 === 0) { const b = c - dir * (d / 3); if (b >= 0 && b < FRAME_COUNT && !hq[b] && !inVolo.has(b)) return b; }
+  }
+  for (let i = 0; i < FRAME_COUNT; i++) if (!hq[i] && !inVolo.has(i)) return i;
+  return -1;
+}
+let nitidi = 0;
+function caricaNitido() {
+  // telefono: due pacchi nitidi alla volta, nell'ordine in cui servono (il fronte nitido avanza più in fretta)
+  if (!FILE) return caricaPacchi(tier, hq, VERT ? 2 : 4, () => nitidi++);
+  const g = generazione;
+  const lav = async () => {
+    for (;;) {
+      if (g !== generazione) return;
+      const i = prossimoNitido(); if (i < 0) return;
+      inVolo.add(i);
+      try { const b = await scarica(`frames/${tier}/` + nome(i)); if (g === generazione) { hq[i] = b; nitidi++; } }
+      catch (e) { await new Promise(r => setTimeout(r, 500)); }
+      inVolo.delete(i);
+    }
+  };
+  // computer: tanti download in parallelo, i nitidi devono arrivare prima di chi scorre
+  return Promise.all(Array.from({ length: VERT ? 12 : 16 }, lav));
+}
+// alta qualità in sottofondo (solo computer), sempre a partire da dove si trova chi guarda
+const inVoloX = new Set(); let extra = 0;
+function prossimoExtra() {
+  const c = Math.round(cur);
+  for (let d = 0; d < FRAME_COUNT; d++) {
+    const a = c + dir * d; if (a >= 0 && a < FRAME_COUNT && !hx[a] && !inVoloX.has(a)) return a;
+    const b = c - dir * d; if (d % 2 === 0 && b >= 0 && b < FRAME_COUNT && !hx[b] && !inVoloX.has(b)) return b;
+  }
+  return -1;
+}
+function caricaExtra() {
+  if (!EXTRA) return;
+  if (!FILE) return caricaPacchi(EXTRA, hx, 2, () => extra++);
+  const g = generazione, t = EXTRA;
+  const lav = async () => {
+    for (;;) {
+      if (g !== generazione) return;
+      const i = prossimoExtra(); if (i < 0) return;
+      inVoloX.add(i);
+      try { const b = await scarica(`frames/${t}/` + nome(i)); if (g === generazione) { hx[i] = b; extra++; } }
+      catch (e) { await new Promise(r => setTimeout(r, 500)); }
+      inVoloX.delete(i);
+    }
+  };
+  return Promise.all(Array.from({ length: 3 }, lav));
+}
+
+/* decodifica fuori dal thread principale: due "aiutanti" (Web Worker) preparano i fotogrammi,
+   così lo scorrimento non si ferma mai ad aspettarli. Se il browser non li supporta, si fa come prima. */
+let aiutanti = null, aiutantiOk = false, prossimoAiutante = 0, idDec = 0;
+const inAttesa = new Map();
+if (!FILE && typeof Worker !== 'undefined') {
+  try {
+    const codice = 'self.onmessage=async e=>{const d=e.data;if(d==="prova"){self.postMessage({prova:typeof createImageBitmap==="function"});return}' +
+      'try{const bm=await createImageBitmap(d.blob);self.postMessage({id:d.id,bm},[bm])}catch(x){self.postMessage({id:d.id,errore:1})}};';
+    const url = URL.createObjectURL(new Blob([codice], { type: 'text/javascript' }));
+    aiutanti = [new Worker(url), new Worker(url)];
+    for (const w of aiutanti) w.onmessage = e => {
+      const d = e.data;
+      if ('prova' in d) { aiutantiOk = aiutantiOk || d.prova; return; }
+      const a = inAttesa.get(d.id); if (!a) return;
+      inAttesa.delete(d.id);
+      if (d.errore || !d.bm) { aiutantiOk = false; a.no(); } else a.si(d.bm);   // al primo errore: si torna al metodo classico
+    };
+    aiutanti[0].postMessage('prova');
+  } catch (e) { aiutanti = null; }
+}
+function creaBitmap(src) {
+  if (!aiutantiOk || !(src instanceof Blob)) return createImageBitmap(src);
+  const id = ++idDec, w = aiutanti[prossimoAiutante++ % aiutanti.length];
+  return new Promise((si, no) => { inAttesa.set(id, { si, no }); w.postMessage({ id, blob: src }); })
+    .catch(() => createImageBitmap(src));
+}
+function decodifica(i) {
+  const ha = bitmaps.get(i);
+  const src = hx[i] || hq[i] || lq[i], q = hx[i] ? 2 : hq[i] ? 1 : 0;
+  if (!src || decoding.has(i) || (ha && ha.q >= q)) return null;
+  // copia leggera inutile se accanto c'è già quella nitida (verrà mostrata quella)
+  if (q === 0 && (hq[i - 1] || hq[i + 1])) return null;
+  decoding.add(i);
+  const g = generazione;
+  return creaBitmap(src).then(bm => {
+    decoding.delete(i);
+    if (g !== generazione) { bm.close && bm.close(); return; }
+    const vecchio = bitmaps.get(i); if (vecchio) vecchio.bm.close && vecchio.bm.close();
+    bitmaps.set(i, { bm, q });
+  }).catch(() => decoding.delete(i));
+}
+// fotogrammi pronti attorno a chi guarda. Telefono: meno fotogrammi in memoria (un telefono ne regge meno).
+// Scorrimento veloce: se ne prepara uno ogni 2–4, così il film non resta mai indietro.
+function gestisciFinestra(c, vel) {
+  const ahead = VERT ? 18 : 30, behind = VERT ? 6 : 12, tetto = VERT ? 28 : 46;
+  const maxDec = aiutantiOk ? 4 : VERT ? 2 : 3;
+  const passo = Math.max(1, Math.min(4, Math.round(vel || 0)));
+  const r = Math.round(c);
+  let attivi = decoding.size;
+  for (let d = 0; d <= ahead && attivi < maxDec; d++) {
+    const i = r + d * passo * dir;
+    if (i >= 0 && i < FRAME_COUNT && decodifica(i)) attivi++;
+    if (d > 0 && d <= behind && attivi < maxDec) { const j = r - d * dir; if (j >= 0 && j < FRAME_COUNT && decodifica(j)) attivi++; }
+  }
+  // libera poco per volta (chiudere tante bitmap insieme blocca il disegno)
+  // oltre il tetto si libera il fotogramma più lontano (quelli alle spalle contano il doppio)
+  for (let n = 0; n < 3 && bitmaps.size > tetto; n++) {
+    let peggiore = -1, distMax = -1;
+    for (const i of bitmaps.keys()) {
+      const d = (i - r) * dir, dist = d >= 0 ? d : -d * 2;
+      if (dist > distMax) { distMax = dist; peggiore = i; }
+    }
+    if (peggiore < 0 || distMax <= 2) break;
+    const v = bitmaps.get(peggiore); v.bm.close && v.bm.close(); bitmaps.delete(peggiore);
+  }
+}
+function piuVicino(i) {
+  const e = bitmaps.get(i);
+  if (e && e.q) return i;
+  // meglio un fotogramma nitido accanto che quello giusto sfocato
+  // fino a 8 fotogrammi di distanza (un terzo di secondo): un attimo di ritardo si nota molto meno dello sfocato
+  for (let d = 1; d <= 8; d++) { const a = bitmaps.get(i - d), b = bitmaps.get(i + d); if (a && a.q) return i - d; if (b && b.q) return i + d; }
+  if (e) return i;
+  for (let d = 1; d < 60; d++) { if (bitmaps.has(i - d)) return i - d; if (bitmaps.has(i + d)) return i + d; }
+  return -1;
+}
+
+/* ── canvas ── */
+let W = 0, H = 0;
+let disegnato = -1, qDisegnata = -1;
+function dimensiona() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const { w, h } = misStage();
+  const nw = Math.round(w * dpr), nh = Math.round(h * dpr);
+  if (nw === W && nh === H && dpr === DPR) return;     // stessa misura: niente da rifare (niente lampi)
+  DPR = dpr; W = nw; H = nh;
+  tela.width = W; tela.height = H;
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  disegnato = -1;
+}
+const ZOOM_TEL = 1.4;
+// attorno al film: il marmo della parete della bottega
+let marmoBm = null;
+{ const m = new Image(); m.src = 'img/marmo.jpg'; m.decode().then(() => createImageBitmap(m)).then(b => { marmoBm = b; disegnato = -1; }).catch(() => {}); }
+let ultimoFb = -1, DPR = 0;
+// centro del soggetto (0–1 sulla larghezza del fotogramma) lungo il film
+const FUOCO = [[0, .5], [480, .5]];
+function fuoco(f) {
+  for (let n = 1; n < FUOCO.length; n++) if (f <= FUOCO[n][0]) {
+    const [a, x0] = FUOCO[n - 1], [b, x1] = FUOCO[n], t = (f - a) / (b - a);
+    return x0 + (x1 - x0) * t * t * (3 - 2 * t);
+  }
+  return .55;
+}
+function disegna(i) {
+  const k = piuVicino(i);
+  if (k < 0) return false;
+  const { bm, q } = bitmaps.get(k);
+  if (k === disegnato && q === qDisegnata) return k === i;
+  // il film quasi intero: solo un leggero ingrandimento. Su PC copre la pagina se basta poco;
+  // sul telefono è largo come lo schermo +30%, il resto è fondo scuro sfumato (nessuna copia dell'immagine).
+  const fit = Math.min(W / bm.width, H / bm.height), cover = Math.max(W / bm.width, H / bm.height);
+  const sc = VERT ? cover : fit;
+  const dw = Math.round(bm.width * sc), dh = Math.round(bm.height * sc);
+  const c = fuoco(k);
+  const dx = Math.round(Math.min(0, Math.max(W - dw, W / 2 - c * dw))) + (dw < W ? Math.round((W - dw) / 2) : 0);
+  const dy = dh >= H ? Math.round((H - dh) / 2) : Math.round(Math.max(0, Math.min(H - dh, H * (VERT ? 0.46 : 0.5) - dh / 2)));
+  if (dw < W - 1 || dh < H - 1) {
+    if (marmoBm) {
+      const ms = Math.max(W / marmoBm.width, H / marmoBm.height);
+      ctx.drawImage(marmoBm, (W - marmoBm.width * ms) / 2, (H - marmoBm.height * ms) / 2, marmoBm.width * ms, marmoBm.height * ms);
+    } else { ctx.fillStyle = '#D8CDBD'; ctx.fillRect(0, 0, W, H); }
+    // ombra morbida: il film appoggiato sul marmo
+    const o = Math.round(Math.min(W, H) * 0.06);
+    if (dh < H - 1) {
+      let g = ctx.createLinearGradient(0, dy - o, 0, dy);
+      g.addColorStop(0, 'rgba(40,25,18,0)'); g.addColorStop(1, 'rgba(40,25,18,.28)');
+      ctx.fillStyle = g; ctx.fillRect(0, dy - o, W, o);
+      g = ctx.createLinearGradient(0, dy + dh, 0, dy + dh + o * 1.4);
+      g.addColorStop(0, 'rgba(40,25,18,.34)'); g.addColorStop(1, 'rgba(40,25,18,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, dy + dh, W, o * 1.4);
+    }
+    if (dw < W - 1) {
+      let g = ctx.createLinearGradient(dx - o, 0, dx, 0);
+      g.addColorStop(0, 'rgba(40,25,18,0)'); g.addColorStop(1, 'rgba(40,25,18,.28)');
+      ctx.fillStyle = g; ctx.fillRect(dx - o, dy, o, dh);
+      g = ctx.createLinearGradient(dx + dw, 0, dx + dw + o, 0);
+      g.addColorStop(0, 'rgba(40,25,18,.28)'); g.addColorStop(1, 'rgba(40,25,18,0)');
+      ctx.fillStyle = g; ctx.fillRect(dx + dw, dy, o, dh);
+    }
+  }
+  ctx.drawImage(bm, dx, dy, dw, dh);
+  if (VERT && dh < H - 1) {
+    // sotto le scritte il film si scurisce un poco, dentro il fotogramma
+    const g = ctx.createLinearGradient(0, dy + dh * 0.35, 0, dy + dh);
+    g.addColorStop(0, 'rgba(15,11,10,0)'); g.addColorStop(1, 'rgba(15,11,10,.62)');
+    ctx.fillStyle = g; ctx.fillRect(dx, dy + dh * 0.35, dw, dh * 0.65);
+  }
+  // le scritte si appoggiano sul bordo basso del film
+  const fb = Math.round(Math.max(0, H - (dy + dh)) / DPR);
+  if (fb !== ultimoFb) { ultimoFb = fb; stage.style.setProperty('--fb', fb + 'px'); }
+  disegnato = k; qDisegnata = q;
+  return k === i;
+}
+
+/* ── scroll → playhead smorzato ── */
+let filmTop = 0, filmLen = 1;
+function misura() { const r = film.getBoundingClientRect(); filmTop = r.top + scrollY; filmLen = Math.max(1, film.offsetHeight - misStage().h); }
+function progresso() { return Math.min(1, Math.max(0, (scrollY - filmTop) / filmLen)); }
+function bersaglio(p) {
+  if (p <= HOLD) return { f: 0, dive: 0 };
+  if (p >= FILM_END) return { f: FRAME_COUNT - 1, dive: (p - FILM_END) / (1 - FILM_END) };
+  return { f: frameDa((p - HOLD) / (FILM_END - HOLD)), dive: 0 };
+}
+function snapCapitolo(f) { let c = 0; for (const s of CHAPTERS) if (f >= s) c = s; return Math.min(c + 30, FRAME_COUNT - 1); }
+
+function aggiornaUI(f, dive, p) {
+  for (const b of beats) {
+    const a = +b.dataset.a, z = +b.dataset.b, fade = 22;
+    let o = 0;
+    if (f >= a && f <= z) o = Math.min(1, (f - a) / fade + (a === 0 ? 1 : 0), (z - f) / fade);
+    if (b.classList.contains('hero')) o = Math.min(1, (z - f) / fade);
+    o = Math.max(0, Math.min(1, o)) * (1 - Math.min(1, dive * 3));
+    if (Math.abs(o - (+b.dataset.o || 0)) > 0.004) {
+      b.dataset.o = o;
+      b.style.opacity = o;
+      b.style.visibility = o > 0.01 ? 'visible' : 'hidden';
+      b.style.transform = RIDOTTO ? 'none' : `translateY(${(1 - o) * 18}px)`;
+    }
+  }
+  let c = 0; CHAPTERS.forEach((s, k) => { if (f >= s - 4) c = k; });
+  if (c !== capAttivo) { capAttivo = c; railItems.forEach((li, k) => li.classList.toggle('on', k === c)); }
+  // si scrive nello stile solo quello che cambia davvero (meno lavoro per il telefono a ogni fotogramma)
+  stile(barra, 'transform', `scaleX(${p.toFixed(4)})`);
+  stile(lavaggio, 'opacity', Math.pow(dive, 1.3).toFixed(3));
+  const via = (1 - Math.min(1, dive * 2.5)).toFixed(3);
+  stile(railEl, 'opacity', via);
+  stile(barra.parentNode, 'opacity', via);
+  stile(velo, 'opacity', (1 - dive).toFixed(3));
+  stile(scorri, 'opacity', f < 12 ? (1 - f / 12).toFixed(3) : '0');
+}
+let capAttivo = -1;
+const railEl = document.getElementById('rail');
+const scritti = new Map();
+function stile(el, prop, v) {
+  if (!el) return;
+  let o = scritti.get(el); if (!o) scritti.set(el, o = {});
+  if (o[prop] !== v) { o[prop] = v; el.style[prop] = v; }
+}
+
+function tick() {
+  const p = progresso();
+  const t = bersaglio(p);
+  const target = RIDOTTO ? snapCapitolo(t.f) : t.f;
+  const prima = cur;
+  cur += (target - cur) * (RIDOTTO ? 1 : 0.14);
+  if (Math.abs(target - cur) < 0.02) cur = target;
+  curDive += (t.dive - curDive) * (RIDOTTO ? 1 : 0.16);
+  if (Math.abs(t.dive - curDive) < 0.001) curDive = t.dive;
+  if (cur !== prima) dir = cur > prima ? 1 : -1;
+  const i = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(cur)));
+  gestisciFinestra(cur, Math.abs(cur - prima));
+  disegna(i);
+  aggiornaUI(cur, curDive, p);
+  requestAnimationFrame(tick);
+}
+window.__film = {
+  get frame() { return cur; }, get dive() { return curDive; }, get nitidi() { return nitidi; }, get tier() { return tier; }, get extra() { return extra; }, get extraTier() { return EXTRA; },
+  get leggeri() { return lq.filter(Boolean).length; }, get qualita() { const b = bitmaps.get(disegnato); return b ? b.q : -1; },
+  get aiutanti() { return aiutantiOk; }, get inMemoria() { return bitmaps.size; }, get disegnato() { return disegnato; },
+  scrollPerFrame: f => filmTop + filmLen * (HOLD + (FILM_END - HOLD) * (cum[f] / cum[cum.length - 1]))
+};
+
+/* header adattivo */
+const testa = document.getElementById('testa');
+const mcta = document.getElementById('mcta');
+const temiChiari = [...document.querySelectorAll('[data-tema="chiaro"]')];
+const prenota = document.getElementById('prenota');
+function aggiornaTesta() {
+  const y = scrollY, dentroFilm = y < filmTop + filmLen;
+  testa.classList.toggle('pieno', y > filmTop + filmLen + innerHeight * 0.5);
+  let chiaro = false;
+  if (dentroFilm) chiaro = !VERT;                          // sul computer il film sta sul marmo chiaro
+  else temiChiari.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < 60 && r.bottom > 60) chiaro = true; });
+  testa.classList.toggle('chiaro', chiaro);
+  mcta.classList.toggle('su', !dentroFilm && y > filmTop + filmLen + innerHeight * 0.3 && (!prenota || prenota.getBoundingClientRect().top > innerHeight * 0.4));
+}
+// una volta per fotogramma al massimo, e mai misure della pagina mentre scorre il film
+let testaInCoda = false;
+addEventListener('scroll', () => {
+  if (testaInCoda) return; testaInCoda = true;
+  requestAnimationFrame(() => { testaInCoda = false; aggiornaTesta(); });
+}, { passive: true });
+
+/* rivelazioni */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vista'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('.sale,.rivela').forEach(el => io.observe(el));
+
+let rT = 0;
+addEventListener('resize', () => {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    // la barra del browser del telefono fa scattare "resize" di continuo: il palco ha altezza fissa,
+    // quindi qui di solito non cambia niente. La qualità si alza soltanto, non si abbassa mai
+    // (prima un cambio di qualità buttava via tutti i fotogrammi nitidi: film fermo e sfocato).
+    const nt = scegliTier();
+    misura(); dimensiona();
+    if (GRADO[nt] > GRADO[tier]) {
+      tier = nt; generazione++;
+      hq.fill(undefined); hx.fill(undefined); inVolo.clear(); inVoloX.clear(); nitidi = 0; extra = 0;
+      // i fotogrammi già pronti restano a schermo finché non arrivano quelli migliori
+      for (const v of bitmaps.values()) v.q = 0.5;
+      caricaNitido().then(caricaExtra);
+    }
+  }, 150);
+});
+
+/* avvio */
+async function avvio() {
+  misura(); dimensiona();
+  costruisciMappa(MOTION);
+  if (JUMP != null) {
+    scrollTo(0, JUMP); misura();
+    const t = bersaglio(progresso());
+    cur = RIDOTTO ? snapCapitolo(t.f) : t.f; curDive = t.dive;
+  }
+  const i0 = Math.round(cur);
+  hq[i0] = await scarica(`frames/${tier}/` + nome(i0)); nitidi++;
+  await decodifica(i0);
+  // telefono: prima il film nitido dall'inizio, poi la copia leggera di riserva (al più tardi dopo 2,5 secondi)
+  const leggero = (VERT && !FILE && JUMP == null) ? Promise.race([primiNitidi, pausa(2500)]).then(caricaLeggero) : caricaLeggero();
+  const nitido = caricaNitido().then(caricaExtra);
+  requestAnimationFrame(tick);
+  await document.fonts.ready;
+  if (JUMP != null) {
+    await leggero;
+    if (Math.abs(scrollY - JUMP) > 2) scrollTo(0, JUMP);
+    { const t = bersaglio(progresso()); cur = RIDOTTO ? snapCapitolo(t.f) : t.f; curDive = t.dive; }
+    for (let n = 0; n < 400; n++) {           // aspetta il frame di destinazione, nitido, davvero disegnato
+      await new Promise(r => requestAnimationFrame(r));
+      if (disegnato === Math.round(cur) && qDisegnata >= 1) break;
+    }
+  } else {
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  }
+  aggiornaTesta();
+  window.__ready = true;
+}
+avvio();
+
+
+/* ── ordine dal listino → WhatsApp ── */
+const ORARI = { 1: [[8, 13], [16, 20]], 2: [[8, 13], [16, 20]], 3: [[8, 13], [16, 20]], 4: [[8, 13]], 5: [[8, 13], [16, 20]], 6: [[8, 13], [16, 20]], 0: [] };
+const GIORNI = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
+const righe = document.getElementById('righe'), vuoto = document.getElementById('vuoto');
+const voci = [...document.querySelectorAll('.voce')];
+const scelti = new Map();
+function attiva(n, on) {
+  if (on) { if (!scelti.has(n)) scelti.set(n, ''); } else scelti.delete(n);
+  voci.forEach(v => { if (v.dataset.p === n) v.setAttribute('aria-pressed', scelti.has(n)); });
+  disegnaRighe(); componi();
+}
+voci.forEach(v => { v.setAttribute('aria-pressed', 'false'); v.onclick = () => attiva(v.dataset.p, !scelti.has(v.dataset.p)); });
+function disegnaRighe() {
+  righe.innerHTML = '';
+  vuoto.hidden = scelti.size > 0;
+  for (const [n, q] of scelti) {
+    const d = document.createElement('div'); d.className = 'riga';
+    const id = 'q-' + n.replace(/\W+/g, '');
+    d.innerHTML = `<label for="${id}"></label><input class="campo" id="${id}" placeholder="es. 1 kg" value=""><button type="button" aria-label="Togli"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6"/></svg></button>`;
+    d.querySelector('label').textContent = n;
+    const inp = d.querySelector('input'); inp.value = q;
+    inp.oninput = e => { scelti.set(n, e.target.value); componi(); };
+    d.querySelector('button').onclick = () => attiva(n, false);
+    righe.appendChild(d);
+  }
+  const m = document.getElementById('mcta-ordine');
+  m.textContent = scelti.size ? `Il tuo ordine (${scelti.size})` : 'Ordina';
+  m.href = scelti.size ? '#prenota' : '#listino';
+}
+const selG = document.getElementById('giorno'), selO = document.getElementById('ora');
+function oggiRoma() { const s = new Date().toLocaleString('en-US', { timeZone: 'Europe/Rome' }); return new Date(s); }
+function riempiGiorni() {
+  const base = oggiRoma(); selG.innerHTML = '';
+  for (let d = 0, n = 0; n < 7 && d < 10; d++) {
+    const dt = new Date(base); dt.setDate(base.getDate() + d);
+    const g = dt.getDay(); if (!ORARI[g].length) continue;
+    if (d === 0) { const ultimo = ORARI[g][ORARI[g].length - 1][1]; if (base.getHours() + 1 >= ultimo) continue; }
+    const o = document.createElement('option');
+    o.value = d; o.dataset.g = g; o.dataset.oggi = d === 0 ? '1' : '';
+    o.textContent = d === 0 ? 'Oggi' : d === 1 ? 'Domani' : `${GIORNI[g]} ${dt.getDate()}`;
+    o.dataset.nome = d === 0 ? 'oggi' : d === 1 ? 'domani' : `${GIORNI[g].toLowerCase()} ${dt.getDate()}`;
+    selG.appendChild(o); n++;
+  }
+  riempiOre();
+}
+function riempiOre() {
+  const o = selG.selectedOptions[0]; selO.innerHTML = ''; if (!o) return;
+  const g = +o.dataset.g, ora = oggiRoma();
+  for (const [a, b] of ORARI[g]) for (let h = a; h < b; h++) for (const m of [0, 30]) {
+    if (o.dataset.oggi && (h + m / 60) < ora.getHours() + ora.getMinutes() / 60 + 1) continue;
+    const t = `${String(h).padStart(2, '0')}:${m ? '30' : '00'}`;
+    const op = document.createElement('option'); op.value = op.textContent = t; selO.appendChild(op);
+  }
+}
+selG.onchange = () => { riempiOre(); componi(); };
+selO.onchange = componi;
+document.getElementById('nome').oninput = componi;
+document.getElementById('note').oninput = componi;
+function componi() {
+  const nome = document.getElementById('nome').value.trim(), note = document.getElementById('note').value.trim();
+  let t = 'Ciao Taglio Divino! Vorrei ordinare:';
+  if (!scelti.size) t += '\n• …';
+  for (const [n, q] of scelti) t += `\n• ${n}${q.trim() ? ': ' + q.trim() : ''}`;
+  const g = selG.selectedOptions[0];
+  if (g && selO.value) t += `\nRitiro: ${g.dataset.nome} alle ${selO.value}`;
+  if (note) t += `\nNote: ${note}`;
+  if (nome) t += `\nNome: ${nome}`;
+  document.getElementById('msg').textContent = t;
+  const a = document.getElementById('invia');
+  const ok = scelti.size > 0;
+  a.setAttribute('aria-disabled', ok ? 'false' : 'true');
+  a.href = ok ? 'https://wa.me/393792723188?text=' + encodeURIComponent(t) : '#';
+}
+riempiGiorni(); disegnaRighe(); componi();
+
+/* oggi negli orari */
+const g = oggiRoma().getDay();
+const tr = document.querySelector(`#tabella tr[data-g="${g}"]`); if (tr) tr.classList.add('oggi');
+})();
+</script>
+</body>
+</html>
