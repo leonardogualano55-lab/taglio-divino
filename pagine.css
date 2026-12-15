@@ -1,0 +1,26 @@
+@font-face{font-family:"Gloock";src:url(font/gloock.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(font/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--carta:#F3EBDD;--inchiostro:#1E1613;--rosso:#9E1A20;--riga:rgba(30,22,19,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#E6DCCD url(img/marmo-fondo.jpg) center top/1100px auto repeat;color:var(--inchiostro);font-family:"Familjen Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.6}
+:focus-visible{outline:2px solid #B4532A;outline-offset:3px}
+.testa{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:900px;margin:0 auto;padding:22px 20px}
+.testa img{height:36px;width:auto;display:block}
+main{max-width:900px;margin:10px auto 70px;background:#FBF6EC;border:1px solid var(--riga);padding:clamp(24px,5vw,56px)}
+h1,h2{font-family:"Gloock","Times New Roman",serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(36px,6vw,60px);margin-bottom:20px}
+h2{font-size:clamp(24px,3vw,30px);color:var(--rosso);margin:36px 0 10px}
+p,ul,ol{margin-bottom:12px}ul,ol{padding-left:22px}li{margin-bottom:6px}
+a{color:var(--rosso);text-underline-offset:3px}
+.bozza{border:2px solid var(--rosso);padding:14px 18px;margin-bottom:26px}
+.scorre{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--riga)}
+footer{background:var(--inchiostro);color:rgba(243,235,221,.8);padding:10px 20px 40px}
+footer .legale{max-width:900px;margin:0 auto;border-top:0}
+.legale{margin-top:40px;padding-top:24px;border-top:1px solid rgba(243,235,221,.14);font-size:13px;line-height:1.7}
+.legale nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px}
+.legale nav a{padding:6px 0}
+.legale a{color:inherit;text-decoration:underline;text-underline-offset:3px}.legale a:hover{color:var(--carta)}
+.dc{background:#FFE08A;color:#1E1613;padding:0 5px;border-radius:3px;font-weight:600;white-space:nowrap}

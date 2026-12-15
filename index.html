@@ -2,18 +2,20 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Taglio Divino · Macelleria e gastronomia a Torricella</title>
 <meta name="description" content="Macelleria e gastronomia in Via le Grazie 96 a Torricella (TA). Carni italiane DOP tagliate al momento, specialità preparate a mano ogni mattina. Prenota su WhatsApp.">
 <meta name="theme-color" content="#15110F">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="font/gloock.woff2" crossorigin>
 <link rel="preload" as="image" href="frames/tel/f0001.webp?v6" fetchpriority="high" media="(max-aspect-ratio: 9/10) and (max-width: 600px)">
 <link rel="preload" as="image" href="frames/hd/f0001.webp?v6" fetchpriority="high" media="(max-aspect-ratio: 9/10) and (min-width: 601px)">
 <link rel="preload" as="image" href="frames/md/f0001.webp?v6" fetchpriority="high" media="(min-aspect-ratio: 9/10)">
 <style>
+@font-face{font-family:"Gloock";src:url(font/gloock.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(font/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
   --calce:#F2ECE2; --pietra:#D8C29D; --carne:#7A1E22; --brace:#B4532A; --notte:#15110F; --fumo:#8A7F74;
   --carne-scura:#3B1716; --linea:rgba(242,236,226,.16); --linea-scura:rgba(21,17,15,.14);
@@ -222,6 +224,22 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
 @media (max-width:900px){.piede{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.piede{grid-template-columns:1fr}}
 
+.legale{margin-top:40px;padding-top:24px;border-top:1px solid rgba(243,235,221,.14);font-size:13px;line-height:1.7}
+.legale nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px}
+.legale nav a{padding:6px 0}
+.legale a{color:inherit;text-decoration:underline;text-underline-offset:3px}.legale a:hover{color:var(--carta)}
+.dc{background:#FFE08A;color:#1E1613;padding:0 5px;border-radius:3px;font-weight:600;white-space:nowrap}
+.nota-ai{display:inline-block;margin-bottom:14px;text-shadow:none;padding:4px 10px;border-radius:4px;background:rgba(21,17,15,.72);color:var(--calce);font-size:12px;line-height:1.4}
+.impegno{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:15px;line-height:1.45;cursor:pointer}
+.impegno input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#1F8F4E;cursor:pointer}
+.ordine :focus-visible{outline-color:var(--pietra)}
+#avviso{color:#FFE08A;font-size:15px;font-weight:600}
+.info-ordine{margin-top:18px;padding-top:16px;border-top:1px solid rgba(243,235,221,.14);font-size:14px;line-height:1.5;color:rgba(243,235,221,.8)}
+.info-ordine b{color:var(--carta)}
+.info-ordine ul{margin:8px 0 10px 18px;display:grid;gap:6px}
+.riga-privacy:empty{display:none}
+.riga-privacy{margin-top:12px;font-size:13px;line-height:1.5;color:rgba(243,235,221,.75);text-align:center}
+
 /* barra mobile */
 .mobile-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;gap:10px;transform:translateY(160%);transition:transform .5s var(--taglio)}
 .mobile-cta.su{transform:none}
@@ -276,8 +294,12 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
 }
 @media (max-width:700px){.carta-bg{background-size:760px auto}}
 </style>
+<noscript><style>.sale{opacity:1;transform:none}.rivela{clip-path:none}#film{height:100vh}.hero{opacity:1;visibility:visible}.carica,.ordine{display:none}</style></noscript>
+<meta name="robots" content="noindex, nofollow">
+<style>.prova{position:fixed;top:0;left:0;right:0;z-index:70;background:#FFE08A;color:#1E1613;text-align:center;font-size:14px;font-weight:600;line-height:20px;padding:5px 10px}.head{top:30px}</style>
 </head>
 <body>
+<p class="prova">Sito in prova: non inviare ordini</p>
 
 <header class="head" id="testa">
   <a class="logo" href="#" aria-label="Taglio Divino, torna all'inizio">
@@ -301,6 +323,7 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
     <div class="grana" aria-hidden="true"></div>
 
     <div class="beat hero" data-a="0" data-b="70">
+      <div class="nota-ai">Video generato con AI</div>
       <div class="occhiello">Macelleria · Gastronomia · Torricella</div>
       <h1>Dal paese<br><em>al taglio.</em></h1>
       <p>Carni italiane DOP tagliate al momento e specialità preparate a mano ogni mattina, in Via le Grazie 96.</p>
@@ -417,7 +440,7 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
         <button type="button" class="voce" data-p="Tacos speck, scamorza e lattuga"><span class="n">Tacos speck, scamorza e lattuga</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
       </div>
       <div class="gruppo"><h3>Prova le specialità in versione panata</h3>
-        <p class="gruppo-nota">Scegli la panatura che preferisci: la scrivi nell&#x27;ordine.</p>
+        <p class="gruppo-nota">Scegli la panatura che preferisci e scrivi su quale prodotto la vuoi.</p>
         <button type="button" class="voce" data-p="Panatura limone e prezzemolo"><span class="n">Panatura limone e prezzemolo</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
         <button type="button" class="voce" data-p="Panatura agli agrumi"><span class="n">Panatura agli agrumi</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
         <button type="button" class="voce" data-p="Panatura mortadella e provola"><span class="n">Panatura mortadella e provola</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
@@ -430,7 +453,7 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
 
     <aside class="ordine" id="prenota" aria-label="Il tuo ordine">
       <h3>Il tuo ordine</h3>
-      <p class="sotto">Lo prepariamo per l'ora che scegli.</p>
+      <p class="sotto">Ti confermiamo su WhatsApp, poi lo prepariamo per l'ora che scegli.</p>
       <div class="vuoto" id="vuoto">Tocca un prodotto nel listino per aggiungerlo.</div>
       <div class="righe" id="righe"></div>
       <div class="blocchi">
@@ -439,12 +462,27 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
           <div><label class="t" for="ora">Ora</label><select class="campo" id="ora"></select></div>
         </div>
         <div class="due">
-          <div><label class="t" for="nome">Nome</label><input class="campo" id="nome" autocomplete="given-name" placeholder="Il tuo nome"></div>
-          <div><label class="t" for="note">Note</label><input class="campo" id="note" placeholder="Spessore, tagli…"></div>
+          <div><label class="t" for="nome">Nome</label><input class="campo" id="nome" required maxlength="60" autocomplete="given-name" placeholder="Il tuo nome"></div>
+          <div><label class="t" for="note">Note</label><input class="campo" id="note" maxlength="300" placeholder="Spessore, tagli…"></div>
         </div>
       </div>
+      <div class="info-ordine">
+        <b>Prima di inviare</b>
+        <ul>
+          <li>L'ordine vale solo dopo la nostra conferma su WhatsApp.</li>
+          <li>È una prenotazione: ritiri e paghi in negozio, niente consegna e niente pagamento online.</li>
+          <li>Il prezzo finale si calcola al banco, sul peso reale. Puoi chiederlo prima per telefono.</li>
+          <li>Freschi e preparati su richiesta: recesso escluso (art. 59 Codice del consumo).</li>
+          <li>Ordini non ritirati: <span class="dc">[DA COMPILARE]</span></li>
+          <li>Allergie o intolleranze? Guarda gli <a href="come-ordinare.html#allergeni">allergeni</a> e chiamaci. Non scriverle nelle note.</li>
+        </ul>
+        <a href="come-ordinare.html">Leggi come ordinare</a>
+      </div>
       <div class="bolla" aria-live="polite"><small>Messaggio WhatsApp</small><span id="msg"></span></div>
+      <label class="impegno" for="impegno"><input type="checkbox" id="impegno"><span>Passo a ritirare l'ordine. Se non posso, vi avviso prima su WhatsApp o per telefono.</span></label>
       <a class="pill invia" id="invia" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>Invia l'ordine su WhatsApp</a>
+      <p class="riga-privacy" id="avviso" role="alert"></p>
+      <p class="riga-privacy">Cliccando apri WhatsApp. Come trattiamo i dati: <a href="privacy.html">Privacy policy</a>.<br>Preferisci parlarci? Chiama <a href="tel:+393792723188">379 272 3188</a>.</p>
       <p class="pag">Paghi in negozio al ritiro, sul peso reale.</p>
     </aside>
   </div>
@@ -484,7 +522,7 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
   <div class="piede">
     <div><img class="lg" src="img/logo-chiaro.png" alt="Taglio Divino" width="676" height="220"><p style="margin-top:18px;max-width:30ch">Macelleria e gastronomia. Carni italiane DOP, tagliate al momento.</p></div>
     <div><h5>Dove</h5><ul><li>Via le Grazie, 96</li><li>74020 Torricella (TA)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Taglio+Divino+Via+le+Grazie+96+Torricella+TA" target="_blank" rel="noopener">Apri in Google Maps</a></li></ul></div>
-    <div><h5>Contatti</h5><ul><li><a href="tel:+393792723188">379 272 3188</a></li><li><a href="https://wa.me/393792723188" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#listino">Ordina</a></li></ul></div>
+    <div><h5>Contatti</h5><ul><li><a href="tel:+393792723188">379 272 3188</a></li><li><a href="https://wa.me/393792723188" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#listino">Ordina</a></li><li><a href="come-ordinare.html">Come ordinare</a></li></ul></div>
     <div><h5>Seguici</h5>
       <div class="social">
         <a href="https://www.instagram.com/macelleriatagliodivino/" target="_blank" rel="noopener" aria-label="Instagram @macelleriatagliodivino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
@@ -492,7 +530,15 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
       </div>
     </div>
   </div>
-  <div class="fondo"><span>© 2026 Taglio Divino · Via le Grazie 96, Torricella (TA)</span><span>Foto: De Vincentis Fotografia</span></div>
+  <div class="legale">
+    <p><b>Taglio Divino</b> · Ragione sociale e forma giuridica: <span class="dc">[DA COMPILARE]</span> · Sede legale: <span class="dc">[DA COMPILARE]</span> · Partita IVA: <span class="dc">[DA COMPILARE]</span> · Codice fiscale: <span class="dc">[DA COMPILARE]</span></p>
+    <p>Punto vendita: Via le Grazie 96, 74020 Torricella (TA) · Telefono: <a href="tel:+393792723188">379 272 3188</a> · Email: <span class="dc">[DA COMPILARE]</span></p>
+    <!-- SOLO SE È UNA SOCIETÀ: togliere questo commento e compilare.
+    <p>REA: [DA COMPILARE] · Registro Imprese di: [DA COMPILARE] · Capitale sociale versato: [DA COMPILARE] · PEC: [DA COMPILARE] · Socio unico / in liquidazione: [DA COMPILARE]</p>
+    -->
+    <nav aria-label="Informazioni legali"><a href="come-ordinare.html">Come ordinare</a><a href="come-ordinare.html#allergeni">Allergeni</a><a href="privacy.html">Privacy policy</a><a href="cookie.html">Cookie policy</a></nav>
+  </div>
+  <div class="fondo"><span>© 2026 Taglio Divino · Via le Grazie 96, Torricella (TA)</span><span>Foto: De Vincentis Fotografia · Film iniziale generato con intelligenza artificiale</span></div>
 </footer>
 
 <div class="mobile-cta" id="mcta">
@@ -639,7 +685,7 @@ function prossimoPacco(fatti, volo) {
   return meglio;
 }
 function caricaPacchi(t, dest, quanti, conta) {
-  const g = generazione, fatti = new Set(), volo = new Set();
+  const g = generazione, fatti = new Set(), volo = new Set(); let errori = 0;
   const lav = async () => {
     for (;;) {
       if (g !== generazione) return;
@@ -650,9 +696,9 @@ function caricaPacchi(t, dest, quanti, conta) {
           const i = p.s * PS + j * 2 + (p.m === 'b' ? 1 : 0);
           if (g === generazione && i < FRAME_COUNT && !dest[i]) { dest[i] = b; conta(); }
         });
-        fatti.add(p.k);
+        fatti.add(p.k); errori = 0;
         if (dest === hq && fatti.size >= 2) risolviPrimiNitidi();
-      } catch (e) { await pausa(500); }
+      } catch (e) { await pausa(Math.min(30000, 500 * 2 ** errori++)); }
       volo.delete(p.k);
     }
   };
@@ -1018,7 +1064,10 @@ async function avvio() {
     cur = RIDOTTO ? snapCapitolo(t.f) : t.f; curDive = t.dive;
   }
   const i0 = Math.round(cur);
-  hq[i0] = await scarica(`frames/${tier}/` + nome(i0)); nitidi++;
+  // se il primo fotogramma non arriva si riprova; alla peggio il film parte dai pacchi
+  for (let prova = 0; prova < 3 && !hq[i0]; prova++) {
+    try { hq[i0] = await scarica(`frames/${tier}/` + nome(i0)); nitidi++; } catch (e) { await pausa(400); }
+  }
   await decodifica(i0);
   // telefono: prima il film nitido dall'inizio, poi la copia leggera di riserva (al più tardi dopo 2,5 secondi)
   const leggero = (VERT && !FILE && JUMP == null) ? Promise.race([primiNitidi, pausa(2500)]).then(caricaLeggero) : caricaLeggero();
@@ -1060,9 +1109,10 @@ function disegnaRighe() {
   for (const [n, q] of scelti) {
     const d = document.createElement('div'); d.className = 'riga';
     const id = 'q-' + n.replace(/\W+/g, '');
-    d.innerHTML = `<label for="${id}"></label><input class="campo" id="${id}" placeholder="es. 1 kg" value=""><button type="button" aria-label="Togli"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6"/></svg></button>`;
+    d.innerHTML = `<label for="${id}"></label><input class="campo" id="${id}" placeholder="es. 1 kg" maxlength="40" value=""><button type="button" aria-label="Togli"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6"/></svg></button>`;
     d.querySelector('label').textContent = n;
-    const inp = d.querySelector('input'); inp.value = q;
+    const inp = d.querySelector('input'); inp.value = q; inp.required = true; inp.dataset.p = n;
+    if (n.startsWith('Panatura')) { inp.dataset.pan = '1'; inp.placeholder = 'su cosa?'; }
     inp.oninput = e => { scelti.set(n, e.target.value); componi(); };
     d.querySelector('button').onclick = () => attiva(n, false);
     righe.appendChild(d);
@@ -1071,35 +1121,69 @@ function disegnaRighe() {
   m.textContent = scelti.size ? `Il tuo ordine (${scelti.size})` : 'Ordina';
   m.href = scelti.size ? '#prenota' : '#listino';
 }
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const selG = document.getElementById('giorno'), selO = document.getElementById('ora');
-function oggiRoma() { const s = new Date().toLocaleString('en-US', { timeZone: 'Europe/Rome' }); return new Date(s); }
+// ora italiana, qualunque sia il fuso del telefono
+function oggiRoma() {
+  const p = {};
+  for (const x of new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date())) p[x.type] = +x.value;
+  return new Date(p.year, p.month - 1, p.day, p.hour, p.minute);
+}
+// orari di ritiro ancora possibili in un giorno (oggi: almeno un'ora di anticipo)
+function oreLibere(g, oggi) {
+  const ora = oggiRoma(), minimo = oggi ? ora.getHours() + ora.getMinutes() / 60 + 1 : 0, out = [];
+  for (const [a, b] of ORARI[g]) for (let h = a; h < b; h++) for (const m of [0, 30])
+    if (h + m / 60 >= minimo) out.push(`${String(h).padStart(2, '0')}:${m ? '30' : '00'}`);
+  return out;
+}
 function riempiGiorni() {
-  const base = oggiRoma(); selG.innerHTML = '';
-  for (let d = 0, n = 0; n < 7 && d < 10; d++) {
-    const dt = new Date(base); dt.setDate(base.getDate() + d);
-    const g = dt.getDay(); if (!ORARI[g].length) continue;
-    if (d === 0) { const ultimo = ORARI[g][ORARI[g].length - 1][1]; if (base.getHours() + 1 >= ultimo) continue; }
+  const base = oggiRoma(), prima = selG.value, oraPrima = selO.value; selG.innerHTML = '';
+  for (let d = 0, n = 0; n < 7 && d < 14; d++) {
+    const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d), g = dt.getDay();
+    if (!oreLibere(g, d === 0).length) continue;     // chiuso, o per oggi è troppo tardi
     const o = document.createElement('option');
-    o.value = d; o.dataset.g = g; o.dataset.oggi = d === 0 ? '1' : '';
+    o.value = `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`; o.dataset.g = g; o.dataset.oggi = d === 0 ? '1' : '';
     o.textContent = d === 0 ? 'Oggi' : d === 1 ? 'Domani' : `${GIORNI[g]} ${dt.getDate()}`;
-    o.dataset.nome = d === 0 ? 'oggi' : d === 1 ? 'domani' : `${GIORNI[g].toLowerCase()} ${dt.getDate()}`;
+    o.dataset.nome = `${GIORNI[g].toLowerCase()} ${dt.getDate()} ${MESI[dt.getMonth()]}`;
     selG.appendChild(o); n++;
   }
-  riempiOre();
+  if ([...selG.options].some(o => o.value === prima)) selG.value = prima;
+  riempiOre(oraPrima);
 }
-function riempiOre() {
+function riempiOre(scelta) {
   const o = selG.selectedOptions[0]; selO.innerHTML = ''; if (!o) return;
-  const g = +o.dataset.g, ora = oggiRoma();
-  for (const [a, b] of ORARI[g]) for (let h = a; h < b; h++) for (const m of [0, 30]) {
-    if (o.dataset.oggi && (h + m / 60) < ora.getHours() + ora.getMinutes() / 60 + 1) continue;
-    const t = `${String(h).padStart(2, '0')}:${m ? '30' : '00'}`;
+  for (const t of oreLibere(+o.dataset.g, !!o.dataset.oggi)) {
     const op = document.createElement('option'); op.value = op.textContent = t; selO.appendChild(op);
   }
+  if ([...selO.options].some(x => x.value === scelta)) selO.value = scelta;
 }
-selG.onchange = () => { riempiOre(); componi(); };
+// pagina rimasta aperta: giorni e ore si aggiornano, la scelta resta se è ancora valida
+function rinfresca() {
+  const g = selG.value, o = selO.value; riempiGiorni(); componi();
+  return g === selG.value && o === selO.value;
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) rinfresca(); });
+document.getElementById('invia').addEventListener('click', e => {
+  const avviso = document.getElementById('avviso'); avviso.textContent = '';
+  if (!scelti.size) { e.preventDefault(); return; }
+  const m = manca(); if (m) { e.preventDefault(); avviso.textContent = m[0]; m[1].focus(); return; }
+  if (!rinfresca()) { e.preventDefault(); avviso.textContent = "L'orario scelto non è più disponibile: controlla giorno e ora, poi premi di nuovo."; }
+});
+selG.onchange = () => { riempiOre(selO.value); componi(); };
 selO.onchange = componi;
 document.getElementById('nome').oninput = componi;
 document.getElementById('note').oninput = componi;
+const impegno = document.getElementById('impegno');
+impegno.onchange = componi;
+// cosa manca prima di poter inviare: [messaggio, campo da completare]
+function manca() {
+  for (const inp of righe.querySelectorAll('input')) if (!inp.value.trim())
+    return [inp.dataset.pan ? `Scrivi su quale prodotto vuoi: ${inp.dataset.p}.` : `Scrivi quanto ne vuoi: ${inp.dataset.p}.`, inp];
+  if (!selO.value) return ['Scegli giorno e ora del ritiro.', selG];
+  const n = document.getElementById('nome'); if (!n.value.trim()) return ['Scrivi il tuo nome.', n];
+  if (!impegno.checked) return ['Conferma che passi a ritirare o che ci avvisi.', impegno];
+  return null;
+}
 function componi() {
   const nome = document.getElementById('nome').value.trim(), note = document.getElementById('note').value.trim();
   let t = 'Ciao Taglio Divino! Vorrei ordinare:';
@@ -1109,11 +1193,13 @@ function componi() {
   if (g && selO.value) t += `\nRitiro: ${g.dataset.nome} alle ${selO.value}`;
   if (note) t += `\nNote: ${note}`;
   if (nome) t += `\nNome: ${nome}`;
+  if (impegno.checked) t += '\nPasso a ritirarlo. Se non posso, vi avviso prima.';
   document.getElementById('msg').textContent = t;
   const a = document.getElementById('invia');
-  const ok = scelti.size > 0;
+  const ok = scelti.size > 0, completo = ok && !manca();
+  if (completo) document.getElementById('avviso').textContent = '';
   a.setAttribute('aria-disabled', ok ? 'false' : 'true');
-  a.href = ok ? 'https://wa.me/393792723188?text=' + encodeURIComponent(t) : '#';
+  a.href = completo ? 'https://wa.me/393792723188?text=' + encodeURIComponent(t) : '#';
 }
 riempiGiorni(); disegnaRighe(); componi();
 
