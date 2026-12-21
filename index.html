@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Taglio Divino · Macelleria e gastronomia a Torricella</title>
-<meta name="description" content="Macelleria e gastronomia in Via le Grazie 96 a Torricella (TA). Carni italiane DOP tagliate al momento, specialità preparate a mano ogni mattina. Prenota su WhatsApp.">
+<meta name="description" content="Macelleria e gastronomia in Via le Grazie 96 a Torricella (TA). Carni selezionate tagliate al momento, specialità preparate a mano ogni mattina. Prenota su WhatsApp.">
 <meta name="theme-color" content="#15110F">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" as="font" type="font/woff2" href="font/gloock.woff2" crossorigin>
@@ -157,7 +157,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .voce[aria-pressed="true"] .piu{background:var(--rosso);color:var(--carta);transform:translateY(5px) rotate(45deg)}
 .voce[aria-pressed="true"] .n{color:var(--rosso)}
 .voce:focus-visible{outline:2px solid var(--rosso);outline-offset:4px}
-.gruppo-nota{font-size:14px;color:#6B5D53;margin-bottom:4px}
 .foglio .piede-foglio{margin-top:26px;font-size:14px;color:#6B5D53}
 @media (max-width:560px){.voce{grid-template-columns:1fr auto;row-gap:2px}.voce .pt{display:none}.voce .d{grid-column:1;grid-row:2}.voce .piu{grid-column:2;grid-row:1/3;align-self:center;transform:none}.voce[aria-pressed="true"] .piu{transform:rotate(45deg)}}
 
@@ -166,7 +165,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ordine .sotto{margin-top:8px;font-size:14px;color:rgba(243,235,221,.66)}
 .ordine .vuoto{margin-top:22px;padding:18px;border:1px dashed rgba(243,235,221,.25);border-radius:4px;font-size:15px;color:rgba(243,235,221,.7)}
 .righe{display:grid;gap:8px;margin-top:20px}
-.riga{display:grid;grid-template-columns:1fr 118px 30px;gap:8px;align-items:center;font-size:15px}
+.quanto{display:flex;align-items:center;gap:8px}
+.quanto .campo{min-width:0}
+.quanto span{flex:none;width:36px;font-size:13px;color:rgba(243,235,221,.75)}
+.riga{display:grid;grid-template-columns:1fr 132px 30px;gap:8px;align-items:center;font-size:15px}
 .riga button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:rgba(243,235,221,.6)}
 .riga button:hover{color:var(--carta);background:rgba(243,235,221,.1)}
 .ordine label.t{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--pietra);font-weight:600;margin-bottom:8px;display:block}
@@ -183,7 +185,7 @@ select.campo option{color:#111}
 .invia[aria-disabled="true"]{opacity:.4;pointer-events:none}
 .ordine .pag{margin-top:12px;font-size:13px;color:rgba(243,235,221,.6);text-align:center}
 @media (max-width:980px){.listino-corpo{grid-template-columns:1fr}.ordine{position:relative;top:0}}
-@media (max-width:420px){.riga{grid-template-columns:1fr 100px 30px}.due{grid-template-columns:1fr}}
+@media (max-width:420px){.riga{grid-template-columns:1fr 124px 30px}.due{grid-template-columns:1fr}}
 
 /* orari */
 #orari{background:var(--rosso);color:var(--carta);padding:clamp(96px,12vw,180px) var(--pad);position:relative;overflow:hidden}
@@ -325,7 +327,7 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
     <div class="beat hero" data-a="0" data-b="70">
       <div class="occhiello">Macelleria · Gastronomia · Torricella</div>
       <h1>Dal paese<br><em>al taglio.</em></h1>
-      <p>Carni italiane DOP tagliate al momento e specialità preparate a mano ogni mattina, in Via le Grazie 96.</p>
+      <p>Carni selezionate tagliate al momento e specialità preparate a mano ogni mattina, in Via le Grazie 96.</p>
       <div class="azioni">
         <a class="pill" href="https://wa.me/393792723188?text=Ciao%20Taglio%20Divino!%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>Scrivici su WhatsApp</a>
         <a class="pill vuota" href="#orari">Orari e indirizzo</a>
@@ -372,10 +374,10 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
       <div class="etichetta sale">Via le Grazie 96 · Torricella</div>
       <h2 class="sale">Carne buona,<br>tagliata <em>come la vuoi tu.</em></h2>
     </div>
-    <p class="sale">Taglio Divino è la macelleria e gastronomia di Torricella. Scegliamo carni italiane DOP e le lavoriamo a mano, davanti a te: tagli su misura, preparati pronti da cuocere e le specialità della casa, fatte ogni mattina.</p>
+    <p class="sale">Taglio Divino è la macelleria e gastronomia di Torricella. Scegliamo le carni con cura e le lavoriamo a mano, davanti a te: tagli su misura, preparati pronti da cuocere e le specialità della casa, fatte ogni mattina.</p>
   </div>
   <ul class="timbri">
-    <li class="sale"><b>Carni italiane DOP</b><span>Scelte una per una, con l'origine che puoi chiedere al banco.</span></li>
+    <li class="sale"><b>Carni selezionate</b><span>Una per una, con l'origine che puoi chiedere al banco.</span></li>
     <li class="sale"><b>Tagliato al momento</b><span>Spessore, peso e preparazione li decidi tu.</span></li>
     <li class="sale"><b>Fatto ogni mattina</b><span>Le specialità escono dal laboratorio al mattino. Quando finiscono, ci rivediamo domani.</span></li>
   </ul>
@@ -439,15 +441,6 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
         <button type="button" class="voce" data-p="Tacos prosciutto cotto, fontina e lattuga"><span class="n">Tacos prosciutto cotto, fontina e lattuga</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
         <button type="button" class="voce" data-p="Tacos speck, scamorza e lattuga"><span class="n">Tacos speck, scamorza e lattuga</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
       </div>
-      <div class="gruppo"><h3>Prova le specialità in versione panata</h3>
-        <p class="gruppo-nota">Scegli la panatura che preferisci e scrivi su quale prodotto la vuoi.</p>
-        <button type="button" class="voce" data-p="Panatura limone e prezzemolo"><span class="n">Panatura limone e prezzemolo</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
-        <button type="button" class="voce" data-p="Panatura agli agrumi"><span class="n">Panatura agli agrumi</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
-        <button type="button" class="voce" data-p="Panatura mortadella e provola"><span class="n">Panatura mortadella e provola</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
-        <button type="button" class="voce" data-p="Panatura pane giallo croccante"><span class="n">Panatura pane giallo croccante</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
-        <button type="button" class="voce" data-p="Panatura Violet"><span class="n">Panatura Violet</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
-        <button type="button" class="voce" data-p="Panatura pane grattugiato"><span class="n">Panatura pane grattugiato</span><span class="pt"></span><span class="d"></span><span class="piu" aria-hidden="true">+</span></button>
-      </div>
       <p class="piede-foglio">La disponibilità cambia ogni giorno. I prezzi li trovi in negozio. Per prodotti personalizzati scrivi nelle note cosa ti serve.</p>
     </div>
 
@@ -463,7 +456,7 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
         </div>
         <div class="due">
           <div><label class="t" for="nome">Nome</label><input class="campo" id="nome" required maxlength="60" autocomplete="given-name" placeholder="Il tuo nome"></div>
-          <div><label class="t" for="note">Note</label><input class="campo" id="note" maxlength="300" placeholder="Spessore, tagli…"></div>
+          <div><label class="t" for="note">Note</label><input class="campo" id="note" maxlength="300" placeholder="Tagli, allergie…"></div>
         </div>
       </div>
       <div class="info-ordine">
@@ -473,8 +466,8 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
           <li>È una prenotazione: ritiri e paghi in negozio, niente consegna e niente pagamento online.</li>
           <li>Il prezzo finale si calcola al banco, sul peso reale. Puoi chiederlo prima per telefono.</li>
           <li>Freschi e preparati su richiesta: recesso escluso (art. 59 Codice del consumo).</li>
-          <li>Ordini non ritirati: <span class="dc">[DA COMPILARE]</span></li>
-          <li>Allergie o intolleranze? Guarda gli <a href="come-ordinare.html#allergeni">allergeni</a> e chiamaci. Non scriverle nelle note.</li>
+          <li>Prima di confermare ti indichiamo gli allergeni dei prodotti che hai scelto.</li>
+          <li>Allergie o intolleranze? Scrivile nelle note prima di inviare, o chiamaci: così acconsenti a usarle per il tuo ordine. <a href="come-ordinare.html#allergeni">Allergeni</a>.</li>
         </ul>
         <a href="come-ordinare.html">Leggi come ordinare</a>
       </div>
@@ -495,16 +488,16 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
       <h2 class="sale">Ti aspettiamo<br>al banco.</h2>
       <table class="tabella" id="tabella" aria-label="Orari di apertura">
         <tbody>
-          <tr data-g="1"><td>Lunedì</td><td>08:00–13:00 · 16:00–20:00</td></tr>
-          <tr data-g="2"><td>Martedì</td><td>08:00–13:00 · 16:00–20:00</td></tr>
-          <tr data-g="3"><td>Mercoledì</td><td>08:00–13:00 · 16:00–20:00</td></tr>
+          <tr data-g="1"><td>Lunedì</td><td>08:00–13:00 · 16:30–20:00</td></tr>
+          <tr data-g="2"><td>Martedì</td><td>08:00–13:00 · 16:30–20:00</td></tr>
+          <tr data-g="3"><td>Mercoledì</td><td>08:00–13:00 · 16:30–20:00</td></tr>
           <tr data-g="4"><td>Giovedì</td><td>08:00–13:00</td></tr>
-          <tr data-g="5"><td>Venerdì</td><td>08:00–13:00 · 16:00–20:00</td></tr>
-          <tr data-g="6"><td>Sabato</td><td>08:00–13:00 · 16:00–20:00</td></tr>
+          <tr data-g="5"><td>Venerdì</td><td>08:00–13:00 · 16:30–20:00</td></tr>
+          <tr data-g="6"><td>Sabato</td><td>08:00–13:00 · 16:30–20:00</td></tr>
           <tr data-g="0"><td>Domenica</td><td class="chiuso">Chiuso</td></tr>
         </tbody>
       </table>
-      <p class="festivi">Nei giorni festivi gli orari possono variare.</p>
+      <p class="festivi">Chiusi a Natale e a Santo Stefano. Negli altri giorni festivi gli orari possono variare.</p>
     </div>
     <div class="dove">
       <figure class="rivela"><img src="img/facciata.webp" alt="La facciata di Taglio Divino con la tenda rossa" loading="lazy" width="1600" height="900"></figure>
@@ -520,7 +513,7 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
 
 <footer>
   <div class="piede">
-    <div><img class="lg" src="img/logo-chiaro.png" alt="Taglio Divino" width="676" height="220"><p style="margin-top:18px;max-width:30ch">Macelleria e gastronomia. Carni italiane DOP, tagliate al momento.</p></div>
+    <div><img class="lg" src="img/logo-chiaro.png" alt="Taglio Divino" width="676" height="220"><p style="margin-top:18px;max-width:30ch">Macelleria e gastronomia. Carni selezionate, tagliate al momento.</p></div>
     <div><h5>Dove</h5><ul><li>Via le Grazie, 96</li><li>74020 Torricella (TA)</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Taglio+Divino+Via+le+Grazie+96+Torricella+TA" target="_blank" rel="noopener">Apri in Google Maps</a></li></ul></div>
     <div><h5>Contatti</h5><ul><li><a href="tel:+393792723188">379 272 3188</a></li><li><a href="https://wa.me/393792723188" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#listino">Ordina</a></li><li><a href="come-ordinare.html">Come ordinare</a></li></ul></div>
     <div><h5>Seguici</h5>
@@ -531,11 +524,9 @@ footer{background:var(--inchiostro);padding:clamp(64px,7vw,110px) var(--pad) 32p
     </div>
   </div>
   <div class="legale">
-    <p><b>Taglio Divino</b> · Ragione sociale e forma giuridica: <span class="dc">[DA COMPILARE]</span> · Sede legale: <span class="dc">[DA COMPILARE]</span> · Partita IVA: <span class="dc">[DA COMPILARE]</span> · Codice fiscale: <span class="dc">[DA COMPILARE]</span></p>
-    <p>Punto vendita: Via le Grazie 96, 74020 Torricella (TA) · Telefono: <a href="tel:+393792723188">379 272 3188</a> · Email: <span class="dc">[DA COMPILARE]</span></p>
-    <!-- SOLO SE È UNA SOCIETÀ: togliere questo commento e compilare.
-    <p>REA: [DA COMPILARE] · Registro Imprese di: [DA COMPILARE] · Capitale sociale versato: [DA COMPILARE] · PEC: [DA COMPILARE] · Socio unico / in liquidazione: [DA COMPILARE]</p>
-    -->
+    <p><b>Macelleria Taglio Divino di Massafra Alessandro &amp; C. S.a.s.</b> · Sede legale: Via le Grazie 96, 74020 Torricella (TA)</p>
+    <p>Partita IVA e codice fiscale: 03469350734 · Registro Imprese di Brindisi-Taranto · REA TA-259045</p>
+    <p>Telefono: <a href="tel:+393792723188">379 272 3188</a> · PEC: <a href="mailto:macelleriatagliodivino@pec.it">macelleriatagliodivino@pec.it</a></p>
     <nav aria-label="Informazioni legali"><a href="come-ordinare.html">Come ordinare</a><a href="come-ordinare.html#allergeni">Allergeni</a><a href="privacy.html">Privacy policy</a><a href="cookie.html">Cookie policy</a></nav>
   </div>
   <div class="fondo"><span>© 2026 Taglio Divino · Via le Grazie 96, Torricella (TA)</span><span>Foto: De Vincentis Fotografia · Film iniziale generato con intelligenza artificiale</span></div>
@@ -1092,11 +1083,14 @@ avvio();
 
 
 /* ── ordine dal listino → WhatsApp ── */
-const ORARI = { 1: [[8, 13], [16, 20]], 2: [[8, 13], [16, 20]], 3: [[8, 13], [16, 20]], 4: [[8, 13]], 5: [[8, 13], [16, 20]], 6: [[8, 13], [16, 20]], 0: [] };
+const ORARI = { 1: [[8, 13], [16.5, 20]], 2: [[8, 13], [16.5, 20]], 3: [[8, 13], [16.5, 20]], 4: [[8, 13]], 5: [[8, 13], [16.5, 20]], 6: [[8, 13], [16.5, 20]], 0: [] };
+const FESTE = ['12-25', '12-26'];     // mese-giorno, ogni anno
 const GIORNI = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
 const righe = document.getElementById('righe'), vuoto = document.getElementById('vuoto');
 const voci = [...document.querySelectorAll('.voce')];
 const scelti = new Map();
+// questi si ordinano a pezzi, gli altri a peso
+const A_PEZZI = /^(Bombette|Hamburger|Tramezzini|Piadine|Spiedini)\b/;
 function attiva(n, on) {
   if (on) { if (!scelti.has(n)) scelti.set(n, ''); } else scelti.delete(n);
   voci.forEach(v => { if (v.dataset.p === n) v.setAttribute('aria-pressed', scelti.has(n)); });
@@ -1112,8 +1106,18 @@ function disegnaRighe() {
     d.innerHTML = `<label for="${id}"></label><input class="campo" id="${id}" placeholder="es. 1 kg" maxlength="40" value=""><button type="button" aria-label="Togli"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6"/></svg></button>`;
     d.querySelector('label').textContent = n;
     const inp = d.querySelector('input'); inp.value = q; inp.required = true; inp.dataset.p = n;
-    if (n.startsWith('Panatura')) { inp.dataset.pan = '1'; inp.placeholder = 'su cosa?'; }
-    inp.oninput = e => { scelti.set(n, e.target.value); componi(); };
+    const pz = A_PEZZI.test(n);
+    if (pz) inp.dataset.pz = '1';
+    inp.placeholder = pz ? 'quanti?' : 'es. 1,5'; inp.inputMode = pz ? 'numeric' : 'decimal'; inp.maxLength = pz ? 3 : 5;
+    const box = document.createElement('div'); box.className = 'quanto';
+    const u = document.createElement('span'); u.id = id + '-u'; u.textContent = pz ? 'pezzi' : 'kg';
+    inp.setAttribute('aria-describedby', u.id); inp.replaceWith(box); box.append(inp, u);
+    inp.oninput = e => {
+      // solo numeri: l'unità è già scritta accanto
+      if (inp.dataset.pz) inp.value = inp.value.replace(/\D/g, '').replace(/^0+/, '');
+      else inp.value = inp.value.replace(/\./g, ',').replace(/[^\d,]/g, '').replace(/^(\d*,\d{0,2}).*$/, '$1');
+      scelti.set(n, inp.value); componi();
+    };
     d.querySelector('button').onclick = () => attiva(n, false);
     righe.appendChild(d);
   }
@@ -1132,14 +1136,15 @@ function oggiRoma() {
 // orari di ritiro ancora possibili in un giorno (oggi: almeno un'ora di anticipo)
 function oreLibere(g, oggi) {
   const ora = oggiRoma(), minimo = oggi ? ora.getHours() + ora.getMinutes() / 60 + 1 : 0, out = [];
-  for (const [a, b] of ORARI[g]) for (let h = a; h < b; h++) for (const m of [0, 30])
-    if (h + m / 60 >= minimo) out.push(`${String(h).padStart(2, '0')}:${m ? '30' : '00'}`);
+  for (const [a, b] of ORARI[g]) for (let t = a; t < b; t += 0.5)
+    if (t >= minimo) out.push(`${String(Math.floor(t)).padStart(2, '0')}:${t % 1 ? '30' : '00'}`);
   return out;
 }
 function riempiGiorni() {
   const base = oggiRoma(), prima = selG.value, oraPrima = selO.value; selG.innerHTML = '';
   for (let d = 0, n = 0; n < 7 && d < 14; d++) {
     const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + d), g = dt.getDay();
+    if (FESTE.includes(`${dt.getMonth() + 1}-${dt.getDate()}`)) continue;     // Natale e Santo Stefano
     if (!oreLibere(g, d === 0).length) continue;     // chiuso, o per oggi è troppo tardi
     const o = document.createElement('option');
     o.value = `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`; o.dataset.g = g; o.dataset.oggi = d === 0 ? '1' : '';
@@ -1177,8 +1182,8 @@ const impegno = document.getElementById('impegno');
 impegno.onchange = componi;
 // cosa manca prima di poter inviare: [messaggio, campo da completare]
 function manca() {
-  for (const inp of righe.querySelectorAll('input')) if (!inp.value.trim())
-    return [inp.dataset.pan ? `Scrivi su quale prodotto vuoi: ${inp.dataset.p}.` : `Scrivi quanto ne vuoi: ${inp.dataset.p}.`, inp];
+  for (const inp of righe.querySelectorAll('input')) if (!(parseFloat(inp.value.replace(',', '.')) > 0))
+    return [inp.dataset.pz ? `Scrivi quanti pezzi vuoi: ${inp.dataset.p}.` : `Scrivi quanto ne vuoi: ${inp.dataset.p}.`, inp];
   if (!selO.value) return ['Scegli giorno e ora del ritiro.', selG];
   const n = document.getElementById('nome'); if (!n.value.trim()) return ['Scrivi il tuo nome.', n];
   if (!impegno.checked) return ['Conferma che passi a ritirare o che ci avvisi.', impegno];
@@ -1188,7 +1193,12 @@ function componi() {
   const nome = document.getElementById('nome').value.trim(), note = document.getElementById('note').value.trim();
   let t = 'Ciao Taglio Divino! Vorrei ordinare:';
   if (!scelti.size) t += '\n• …';
-  for (const [n, q] of scelti) t += `\n• ${n}${q.trim() ? ': ' + q.trim() : ''}`;
+  for (const [n, q] of scelti) {
+    const v = q.trim().replace(/,$/, '');
+    const unita = !A_PEZZI.test(n) ? ' kg' : v === '1' ? ' pezzo' : ' pezzi';
+    t += `
+• ${n}${v ? ': ' + v + unita : ''}`;
+  }
   const g = selG.selectedOptions[0];
   if (g && selO.value) t += `\nRitiro: ${g.dataset.nome} alle ${selO.value}`;
   if (note) t += `\nNote: ${note}`;
